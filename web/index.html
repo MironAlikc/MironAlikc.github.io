@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <!--
+    $FLUTTER_BASE_HREF підставляється під час `flutter build web --base-href ...`.
+    Для GitHub Pages це "/назва-репо/" або "/" для свого домену чи репо *.github.io.
+  -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B1F1E">
+
+  <title>Miron Studio — мобільні застосунки</title>
+  <meta name="description" content="Miron Studio — незалежна студія мобільних застосунків з Харкова: Pocket Brain, Slotly, Lumina, Mint Brain, Cyber Brick. Flutter, Android та iOS.">
+
+  <!-- Прев'ю для посилань у Telegram, Viber, соцмережах -->
+  <meta property="og:title" content="Miron Studio">
+  <meta property="og:description" content="Прості застосунки для щоденного життя. Flutter · Android · iOS.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="icons/Icon-512.png">
+
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    html, body { margin: 0; height: 100%; background: #0B1F1E; }
+    /* Заставка, поки вантажиться Flutter */
+    #loader {
+      position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+    }
+    #loader div {
+      width: 64px; height: 64px; border-radius: 18px;
+      background: linear-gradient(135deg, #5FE3DE, #0ABAB5); box-shadow: 0 0 40px rgba(10,186,181,.5);
+      color: #0E2A2A; font: 800 34px/64px system-ui, sans-serif; text-align: center;
+      animation: pulse 1.2s ease-in-out infinite;
+    }
+    @keyframes pulse { 50% { transform: scale(0.9); opacity: 0.7; } }
+  </style>
+</head>
+<body>
+  <div id="loader"><div>M</div></div>
+
+  <!-- Текстова версія для пошукових систем і браузерів без JavaScript -->
+  <noscript>
+    <h1>Miron Studio</h1>
+    <p>Мобільні застосунки Олександра Миронюка, Харків, Україна.</p>
+    <ul>
+      <li>Pocket Brain — задачі, нотатки й тижневий план. <a href="pocket-brain/privacy.html">Політика конфіденційності</a></li>
+      <li>Slotly — запис і база клієнтів для майстрів краси. <a href="slotly/privacy.html">Політика конфіденційності</a></li>
+      <li>Lumina — бюджет і витрати. <a href="https://mironalikc.github.io/lumina-legal/privacy.html">Політика конфіденційності</a></li>
+      <li>Mint Brain — судоку. <a href="mint-brain/privacy.html">Політика конфіденційності</a></li>
+      <li>Cyber Brick — ретро-аркада. <a href="cyber-brick/privacy.html">Політика конфіденційності</a></li>
+    </ul>
+    <p>Контакт: <a href="mailto:mironyuk.apps@gmail.com">mironyuk.apps@gmail.com</a></p>
+  </noscript>
+
+  <script>
+    // Ховаємо заставку після першого кадру Flutter.
+    window.addEventListener('flutter-first-frame', function () {
+      var l = document.getElementById('loader');
+      if (l) l.remove();
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

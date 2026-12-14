@@ -37,14 +37,14 @@ web/
 
 ## Посилання для Google Play Console
 
-Після деплою (приклад для репозиторію `miron-studio`):
+Сайт: https://mironalikc.github.io/ (репозиторій `MironAlikc.github.io`)
 
 | Застосунок   | Privacy Policy URL |
 |--------------|--------------------|
-| Pocket Brain | https://mironalikc.github.io/miron-studio/pocket-brain/privacy.html |
-| Slotly       | https://mironalikc.github.io/miron-studio/slotly/privacy.html |
-| Mint Brain   | https://mironalikc.github.io/miron-studio/mint-brain/privacy.html |
-| Cyber Brick  | https://mironalikc.github.io/miron-studio/cyber-brick/privacy.html |
+| Pocket Brain | https://mironalikc.github.io/pocket-brain/privacy.html |
+| Slotly       | https://mironalikc.github.io/slotly/privacy.html |
+| Mint Brain   | https://mironalikc.github.io/mint-brain/privacy.html |
+| Cyber Brick  | https://mironalikc.github.io/cyber-brick/privacy.html |
 | Lumina       | залишається https://mironalikc.github.io/lumina-legal/privacy.html |
 
 > ⚠️ Перевір тексти політик: вони мають збігатися з тим, що ти вказав у розділі

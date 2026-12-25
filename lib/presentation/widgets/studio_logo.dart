@@ -11,42 +11,35 @@ class StudioLogo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Container(
-          width: 40,
-          height: 40,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
-            gradient: const LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [AppColors.neon, AppColors.tiffany],
+    return Semantics(
+      label: 'Miron Studio',
+      excludeSemantics: true,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 40,
+            height: 40,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(12),
+              color: AppColors.tiffany,
             ),
-            boxShadow: [
-              BoxShadow(color: AppColors.tiffany.withValues(alpha: 0.4), blurRadius: 16),
-            ],
-          ),
-          child: Text(
-            'M',
-            style: AppTheme.heading(size: 20, weight: FontWeight.w800, color: AppColors.onTiffany),
-          ),
-        ),
-        if (showName) ...[
-          const SizedBox(width: 12),
-          Text.rich(
-            const TextSpan(
-              children: [
-                TextSpan(text: 'MIRON'),
-                TextSpan(text: ' STUDIO', style: TextStyle(color: AppColors.tiffany)),
-              ],
+            child: Text(
+              'M',
+              style: AppTheme.heading(
+                size: 20,
+                weight: FontWeight.w700,
+                color: AppColors.onTiffany,
+              ),
             ),
-            style: AppTheme.heading(size: 16, letterSpacing: 1),
           ),
+          if (showName) ...[
+            const SizedBox(width: 12),
+            Text('Miron Studio', style: AppTheme.heading(size: 16)),
+          ],
         ],
-      ],
+      ),
     );
   }
 }

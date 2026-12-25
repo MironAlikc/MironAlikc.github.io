@@ -3,48 +3,92 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/l10n/app_lang.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/utils/copy_text.dart';
 import '../../core/utils/links.dart';
+import '../widgets/heading.dart';
 import '../widgets/responsive.dart';
-import '../widgets/section_header.dart';
 
-/// «Є ідея застосунку?» — головний заклик для замовників.
-class ContactSection extends StatelessWidget {
+/// Головний заклик для замовників.
+class ContactSection extends StatefulWidget {
   const ContactSection({super.key});
+
+  @override
+  State<ContactSection> createState() => _ContactSectionState();
+}
+
+class _ContactSectionState extends State<ContactSection> {
+  /// Результат копіювання; null — кнопка у звичайному стані.
+  bool? _copied;
+
+  /// Копіювання — для тих, у кого не налаштована поштова програма.
+  Future<void> _copy() async {
+    final copied = await copyText(Links.email);
+    if (!mounted) return;
+    setState(() => _copied = copied);
+    await Future<void>.delayed(const Duration(seconds: 3));
+    if (mounted) setState(() => _copied = null);
+  }
 
   @override
   Widget build(BuildContext context) {
     final s = context.s;
-    final textTheme = Theme.of(context).textTheme;
-    final stacked = context.isMobile || context.isTablet;
+    const ink = AppColors.onTiffany;
+    final outlined = OutlinedButton.styleFrom(foregroundColor: ink).copyWith(
+      side: AppTheme.focusSide(ink, normal: const BorderSide(color: ink, width: 1.5)),
+    );
 
-    final content = Column(
+    final intro = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SectionHeader(title: s.contactTitle, big: true),
-        const SizedBox(height: 28),
+        SectionTitle(s.contactTitle, color: ink),
+        const SizedBox(height: 20),
         ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 560),
           child: Text(
             s.contactText,
-            style: textTheme.titleMedium?.copyWith(color: AppColors.textMuted, height: 1.6),
+            style: AppTheme.body(size: 19, weight: FontWeight.w500, color: ink),
           ),
         ),
-        const SizedBox(height: 32),
+      ],
+    );
+
+    final actions = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: Alignment.centerLeft,
+          child: SelectableText(
+            Links.email,
+            style: AppTheme.heading(size: context.isMobile ? 22 : 30, color: ink),
+          ),
+        ),
+        const SizedBox(height: 28),
         Wrap(
-          spacing: 20,
-          runSpacing: 16,
-          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 12,
+          runSpacing: 12,
           children: [
-            FilledButton.icon(
-              onPressed: () => Links.mail(subject: s.contactMailSubject),
-              icon: const Icon(Icons.mail_rounded, size: 20),
-              label: Text(s.contactCta.toUpperCase()),
+            FilledButton(
+              style: FilledButton.styleFrom(backgroundColor: ink, foregroundColor: AppColors.text),
+              onPressed: () => Links.mail(subject: s.contactMailSubject, body: s.contactMailBody),
+              child: Text(s.contactCta),
             ),
-            SelectableText(
-              Links.email,
-              style: textTheme.titleMedium?.copyWith(
-                color: AppColors.neon,
-                fontWeight: FontWeight.w600,
+            if (Links.telegram case final url?)
+              OutlinedButton(
+                style: outlined,
+                onPressed: () => Links.openUrl(url),
+                child: const Text('Telegram'),
+              ),
+            OutlinedButton(
+              style: outlined,
+              onPressed: _copy,
+              child: Semantics(
+                liveRegion: true,
+                child: Text(switch (_copied) {
+                  null => s.contactCopy,
+                  true => s.contactCopied,
+                  false => s.contactCopyFailed,
+                }),
               ),
             ),
           ],
@@ -52,59 +96,24 @@ class ContactSection extends StatelessWidget {
       ],
     );
 
-    return Container(
-      width: double.infinity,
-      color: AppColors.bgDeep,
+    return ColoredBox(
+      color: AppColors.tiffany,
       child: ContentBox(
-        maxWidth: 1280,
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 112),
-          child: stacked
-              ? content
-              : Row(
+          padding: EdgeInsets.symmetric(vertical: context.sectionPadding),
+          child: context.isDesktop
+              ? Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    Expanded(flex: 7, child: content),
-                    const SizedBox(width: 48),
-                    const Expanded(flex: 4, child: _BigLogo()),
+                    Expanded(child: intro),
+                    const SizedBox(width: 72),
+                    Expanded(child: actions),
                   ],
+                )
+              : Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [intro, const SizedBox(height: 32), actions],
                 ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Великий знак «M» у неоновому колі — замість логотипа Syject.
-class _BigLogo extends StatelessWidget {
-  const _BigLogo();
-
-  @override
-  Widget build(BuildContext context) {
-    return AspectRatio(
-      aspectRatio: 1,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          gradient: const LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [AppColors.neon, AppColors.tiffany],
-          ),
-          boxShadow: [
-            BoxShadow(color: AppColors.tiffany.withValues(alpha: 0.35), blurRadius: 80),
-          ],
-        ),
-        child: LayoutBuilder(
-          builder: (context, box) => Center(
-            child: Text(
-              'M',
-              style: AppTheme.heading(
-                size: box.maxWidth * 0.5,
-                weight: FontWeight.w800,
-                color: AppColors.bgDeep,
-              ),
-            ),
-          ),
         ),
       ),
     );

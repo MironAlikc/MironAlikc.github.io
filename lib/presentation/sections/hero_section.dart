@@ -1,12 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/l10n/app_lang.dart';
-import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
 import '../../data/studio_apps.dart';
-import '../widgets/app_icon.dart';
+import '../widgets/phone_carousel.dart';
 import '../widgets/responsive.dart';
 
+/// Перший екран: хто я, що роблю, і справжні застосунки поруч.
 class HeroSection extends StatelessWidget {
   const HeroSection({super.key, required this.onOrder, required this.onApps});
 
@@ -18,172 +18,145 @@ class HeroSection extends StatelessWidget {
     final s = context.s;
     final mobile = context.isMobile;
     final stacked = mobile || context.isTablet;
-    final textTheme = Theme.of(context).textTheme;
-    final screenH = MediaQuery.sizeOf(context).height;
-
-    final wordmark = LayoutBuilder(
-      builder: (context, box) {
-        // Розмір підбирається під ширину, як велике «SYJECT».
-        final size = (box.maxWidth / 6.2).clamp(40.0, 128.0);
-        return Text(
-          'MIRON\nSTUDIO',
-          style: AppTheme.heading(size: size, weight: FontWeight.w800, height: 1.0),
-        );
-      },
-    );
+    final titleSize = mobile
+        ? (context.screenWidth / 11.6).clamp(26.0, 40.0)
+        : (context.screenWidth / 27).clamp(38.0, 52.0);
 
     final text = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
       children: [
-        Text(
-          s.heroBadge.toUpperCase(),
-          style: textTheme.labelLarge?.copyWith(
-            color: AppColors.tiffany,
-            letterSpacing: 2,
-            fontWeight: FontWeight.w700,
-          ),
+        Semantics(
+          headingLevel: 1,
+          child: Text(s.heroTitle, style: AppTheme.heading(size: titleSize, height: 1.12)),
         ),
-        const SizedBox(height: 20),
-        wordmark,
-        const SizedBox(height: 32),
-        Container(width: mobile ? 140 : 260, height: 2, color: AppColors.tiffany),
-        const SizedBox(height: 28),
-        Text(
-          s.heroTagline,
-          // Звичайний шрифт (Manrope), щоб головним лишалося «MIRON STUDIO».
-          style: textTheme.titleLarge?.copyWith(
-            fontSize: mobile ? 18 : 22,
-            color: AppColors.neon,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 24),
         ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 560),
-          child: Text(
-            s.heroText,
-            style: textTheme.titleMedium?.copyWith(color: AppColors.textMuted, height: 1.6),
-          ),
+          child: Text(s.heroText, style: AppTheme.body(size: mobile ? 17 : 19)),
         ),
-        const SizedBox(height: 36),
+        const SizedBox(height: 32),
         Wrap(
-          spacing: 14,
-          runSpacing: 14,
+          spacing: 12,
+          runSpacing: 12,
           children: [
-            FilledButton.icon(
-              onPressed: onOrder,
-              icon: const Icon(Icons.arrow_forward_rounded, size: 20),
-              label: Text(s.heroCtaOrder.toUpperCase()),
-            ),
-            OutlinedButton.icon(
-              onPressed: onApps,
-              icon: const Icon(Icons.apps_rounded, size: 20),
-              label: Text(s.heroCtaApps.toUpperCase()),
-            ),
+            FilledButton(onPressed: onOrder, child: Text(s.heroCtaOrder)),
+            OutlinedButton(onPressed: onApps, child: Text(s.heroCtaApps)),
           ],
         ),
       ],
     );
 
-    return ConstrainedBox(
-      // На десктопі перший екран займає майже всю висоту вікна.
-      constraints: BoxConstraints(minHeight: stacked ? 0 : screenH - 80),
-      child: ContentBox(
-        maxWidth: 1280,
-        child: Padding(
-          padding: EdgeInsets.symmetric(vertical: mobile ? 48 : 80),
-          child: stacked
-              ? Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [text, const SizedBox(height: 56), const _IconCloud()],
-                )
-              : Row(
-                  children: [
-                    Expanded(flex: 6, child: text),
-                    const SizedBox(width: 48),
-                    const Expanded(flex: 4, child: _IconCloud()),
-                  ],
-                ),
+    if (stacked) {
+      return ContentBox(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(height: mobile ? 32 : 56),
+            text,
+            const SizedBox(height: 48),
+            SizedBox(height: mobile ? 340 : 480, child: const _Phones()),
+          ],
         ),
+      );
+    }
+
+    final height = (MediaQuery.sizeOf(context).height - 80).clamp(600.0, 820.0);
+    return ContentBox(
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          const Positioned.fill(
+            child: Align(
+              alignment: Alignment.centerRight,
+              child: FractionallySizedBox(widthFactor: 0.46, heightFactor: 1, child: _Phones()),
+            ),
+          ),
+          ConstrainedBox(
+            constraints: BoxConstraints(minHeight: height),
+            child: Row(
+              children: [
+                Expanded(
+                  flex: 50,
+                  child: Padding(padding: const EdgeInsets.symmetric(vertical: 48), child: text),
+                ),
+                const Spacer(flex: 50),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
 }
 
-/// Іконки застосунків «плавають» у неоновому колі.
-class _IconCloud extends StatefulWidget {
-  const _IconCloud();
+/// Карусель телефонів, зрізана нижнім краєм секції.
+class _Phones extends StatefulWidget {
+  const _Phones();
 
   @override
-  State<_IconCloud> createState() => _IconCloudState();
+  State<_Phones> createState() => _PhonesState();
 }
 
-class _IconCloudState extends State<_IconCloud> with SingleTickerProviderStateMixin {
-  late final AnimationController _controller = AnimationController(
-    vsync: this,
-    duration: const Duration(seconds: 4),
-  )..repeat(reverse: true);
-
-  // Позиції (0..1) та розмір кожної іконки.
-  static const _layout = [
-    (x: 0.10, y: 0.14, size: 92.0),
-    (x: 0.58, y: 0.08, size: 80.0),
-    (x: 0.36, y: 0.42, size: 112.0),
-    (x: 0.08, y: 0.64, size: 76.0),
-    (x: 0.64, y: 0.62, size: 88.0),
-  ];
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
+class _PhonesState extends State<_Phones> {
+  /// Тло повторює колір застосунку, що спереду.
+  Color _field = studioApps.first.field;
 
   @override
   Widget build(BuildContext context) {
-    return AspectRatio(
-      aspectRatio: context.isMobile ? 1.1 : 1,
-      child: LayoutBuilder(
-        builder: (context, box) {
-          final scale = (box.maxWidth / 420).clamp(0.6, 1.0);
-          return Stack(
+    return LayoutBuilder(
+      builder: (context, box) {
+        final w = box.maxWidth;
+        final stacked = !context.isDesktop;
+        final edge = context.pagePadding + ((context.screenWidth - 1280) / 2).clamp(0.0, 2000.0);
+        final front = (w * 0.56).clamp(160.0, 340.0);
+        final back = front * 0.84;
+        final spread = (w / 2 - back / 2).clamp(40.0, front * 0.66);
+        final top = (box.maxHeight * 0.1).clamp(8.0, 88.0);
+
+        return ClipRect(
+          // Зрізаємо лише низ: тіні та краї збоку лишаються цілими.
+          clipper: const _BottomClipper(),
+          child: Stack(
+            clipBehavior: Clip.none,
             children: [
-              // Неонове коло на фоні
-              Positioned.fill(
-                child: DecoratedBox(
+              Positioned(
+                // Ліворуч не заходить на текст, праворуч іде до краю вікна.
+                left: stacked ? -context.pagePadding : 0,
+                right: -edge,
+                top: top + front * 0.8,
+                bottom: 0,
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 420),
                   decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    border: Border.all(color: AppColors.tiffany.withValues(alpha: 0.5), width: 2),
-                    gradient: RadialGradient(
-                      colors: [
-                        AppColors.tiffany.withValues(alpha: 0.22),
-                        AppColors.bg.withValues(alpha: 0),
-                      ],
-                    ),
+                    color: _field,
+                    borderRadius: const BorderRadius.only(topLeft: Radius.circular(40)),
                   ),
                 ),
               ),
-              AnimatedBuilder(
-                animation: _controller,
-                builder: (context, _) {
-                  final t = Curves.easeInOut.transform(_controller.value);
-                  return Stack(
-                    children: [
-                      for (var i = 0; i < studioApps.length && i < _layout.length; i++)
-                        Positioned(
-                          left: _layout[i].x * box.maxWidth,
-                          // Сусідні іконки рухаються у протифазі.
-                          top: _layout[i].y * box.maxHeight + (i.isEven ? t : 1 - t) * 12,
-                          child: AppIcon(app: studioApps[i], size: _layout[i].size * scale),
-                        ),
-                    ],
-                  );
-                },
+              Positioned.fill(
+                child: PhoneCarousel(
+                  apps: studioApps,
+                  frontWidth: front,
+                  spread: spread,
+                  top: top,
+                  onChanged: (app) => setState(() => _field = app.field),
+                ),
               ),
             ],
-          );
-        },
-      ),
+          ),
+        );
+      },
     );
   }
+}
+
+class _BottomClipper extends CustomClipper<Rect> {
+  const _BottomClipper();
+
+  @override
+  Rect getClip(Size size) => Rect.fromLTRB(-200, -200, size.width + 2000, size.height);
+
+  @override
+  bool shouldReclip(_BottomClipper oldClipper) => false;
 }

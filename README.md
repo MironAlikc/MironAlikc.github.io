@@ -1,7 +1,8 @@
 # Miron Studio
 
 Сайт-візитка студії: власні застосунки + послуги розробки на замовлення.
-Темний стиль (фон `#0B1F1E`, неон Tiffany `#0ABAB5`), заголовки шрифтом Unbounded.
+Фон `#0B1F1E`, акцент Tiffany `#0ABAB5`, кольорові панелі застосунків.
+Шрифти Unbounded і Manrope лежать у `assets/fonts/` (ліцензія OFL).
 Flutter Web + статичні сторінки політик конфіденційності.
 
 ## Запуск
@@ -11,23 +12,38 @@ flutter pub get
 flutter run -d chrome
 ```
 
+Усі перевірки (верстка, карусель, вікна, гра): `flutter test --platform chrome`.
+
+Англійська версія за посиланням: https://mironalikc.github.io/?lang=en
+
+## Telegram у контактах
+
+У `lib/core/utils/links.dart` вкажи `telegram = 'https://t.me/нік'` — кнопка з'явиться сама.
+
 ## Структура
 
 ```
 lib/
   core/
-    l10n/       app_lang.dart (UA/EN перемикач), strings.dart (усі тексти)
+    l10n/       app_lang.dart (UA/EN перемикач), strings.dart (тексти сайту),
+                extra_strings.dart (вікно застосунку, демо, гра, конструктор, питання)
     theme/      app_colors.dart, app_theme.dart
-    utils/      links.dart (пошта, GitHub, відкриття посилань)
+    utils/      links.dart (пошта, GitHub, Telegram), page_lang.dart (lang сторінки, ?lang=en),
+                task_parser.dart (розбір дати й часу для демо)
   data/
     studio_apps.dart   ← список застосунків: додати новий = один запис
   presentation/
     home_page.dart
-    sections/   nav_bar, hero, apps, testers, services, about, contact, footer
-    widgets/    app_card, app_icon, studio_logo, section_header, responsive
-assets/icons/   іконки застосунків (зараз вирізані зі скріншота, заміни на оригінали 512×512)
+    sections/   nav_bar, hero, apps, demo, services, builder, about, contact, footer
+    game/       brick_game (правила), brick_view (вікно гри)
+    widgets/    app_panel, phone_frame, app_icon, studio_logo, heading, web_link, responsive
+assets/
+  icons/        іконки застосунків 256×256
+  shots/        справжні скриншоти, ширина 560
 web/
-  index.html    заставка, SEO-текст у <noscript>, Open Graph
+  index.html    заставка, SEO, Open Graph
+  og.jpg        прев'ю посилання 1200×630
+  robots.txt, sitemap.xml
   pocket-brain/privacy.html, slotly/…, mint-brain/…, cyber-brick/…
   legal/legal.css
 ```
@@ -64,9 +80,9 @@ web/
 1. Створи файл `web/CNAME` з одним рядком: `miron.studio`.
 2. У DNS домену додай записи для GitHub Pages, у Settings → Pages вкажи домен.
 3. Workflow сам побачить `CNAME` і збере сайт з `--base-href /`.
-4. В `index.html` заміни `og:image` на повний URL (`https://miron.studio/icons/Icon-512.png`).
+4. В `index.html`, `robots.txt` і `sitemap.xml` заміни `https://mironalikc.github.io/` на новий домен.
 
 ## Коли застосунок виходить у продакшен
 
 У `lib/data/studio_apps.dart` додай `status: AppStatus.published` — кнопка
-«Хочу протестувати» зміниться на «Google Play» з посиланням на сторінку застосунку.
+«Хочу протестувати» зміниться на «Відкрити в Google Play» з посиланням на сторінку застосунку.

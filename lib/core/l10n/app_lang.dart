@@ -19,9 +19,9 @@ class LText {
   final String en;
 
   String of(AppLang lang) => switch (lang) {
-        AppLang.uk => uk,
-        AppLang.en => en,
-      };
+    AppLang.uk => uk,
+    AppLang.en => en,
+  };
 }
 
 /// Перемикач мови без зайвих пакетів: ValueNotifier + InheritedNotifier.
@@ -40,8 +40,7 @@ class LangScope extends InheritedNotifier<ValueNotifier<AppLang>> {
 
   static AppLang of(BuildContext context) => _notifier(context).value;
 
-  static void select(BuildContext context, AppLang lang) =>
-      _notifier(context).value = lang;
+  static void select(BuildContext context, AppLang lang) => _notifier(context).value = lang;
 }
 
 extension LangContext on BuildContext {

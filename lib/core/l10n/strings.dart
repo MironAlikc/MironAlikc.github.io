@@ -2,218 +2,267 @@ import 'package:material_ui/material_ui.dart';
 
 import 'app_lang.dart';
 
-class ServiceItem {
-  const ServiceItem(this.icon, this.title, this.text);
-  final IconData icon;
+/// Послуга або крок роботи.
+class InfoItem {
+  const InfoItem(this.title, this.text, [this.icon]);
   final String title;
   final String text;
+  final IconData? icon;
 }
 
 /// Усі тексти сайту. Нова мова = ще один const-екземпляр.
 class S {
   const S._({
+    required this.pageTitle,
     required this.navApps,
     required this.navServices,
     required this.navAbout,
     required this.navContact,
     required this.navCta,
-    required this.heroBadge,
-    required this.heroTagline,
+    required this.navMenu,
+    required this.heroTitle,
     required this.heroText,
     required this.heroCtaOrder,
     required this.heroCtaApps,
     required this.appsTitle,
-    required this.appsSubtitle,
+    required this.appsText,
     required this.statusTesting,
     required this.statusPublished,
     required this.btnGooglePlay,
     required this.btnBecomeTester,
     required this.btnPrivacy,
+    required this.shotOf,
+    required this.appPrevious,
+    required this.appNext,
     required this.testersTitle,
     required this.testersText,
     required this.testersCta,
     required this.servicesTitle,
-    required this.servicesSubtitle,
     required this.services,
-    required this.stackTitle,
+    required this.processTitle,
+    required this.process,
     required this.aboutTitle,
-    required this.aboutSubtitle,
     required this.aboutText,
-    required this.statApps,
-    required this.statPlatforms,
-    required this.statCity,
+    required this.stackTitle,
     required this.contactTitle,
     required this.contactText,
     required this.contactCta,
+    required this.contactCopy,
+    required this.contactCopied,
+    required this.contactCopyFailed,
     required this.contactMailSubject,
-    required this.footerRights,
+    required this.contactMailBody,
+    required this.footerPrivacy,
     required this.testerMailSubject,
     required this.testerMailBody,
   });
 
+  final String pageTitle;
   final String navApps;
   final String navServices;
   final String navAbout;
   final String navContact;
   final String navCta;
-  final String heroBadge;
-  final String heroTagline;
+  final String navMenu;
+  final String heroTitle;
   final String heroText;
   final String heroCtaOrder;
   final String heroCtaApps;
   final String appsTitle;
-  final String appsSubtitle;
+  final String appsText;
   final String statusTesting;
   final String statusPublished;
   final String btnGooglePlay;
   final String btnBecomeTester;
   final String btnPrivacy;
+
+  /// `{app}` замінюється на назву застосунку.
+  final String shotOf;
+  final String appPrevious;
+  final String appNext;
   final String testersTitle;
   final String testersText;
   final String testersCta;
   final String servicesTitle;
-  final String servicesSubtitle;
-  final List<ServiceItem> services;
-  final String stackTitle;
+  final List<InfoItem> services;
+  final String processTitle;
+  final List<InfoItem> process;
   final String aboutTitle;
-  final String aboutSubtitle;
   final String aboutText;
-  final String statApps;
-  final String statPlatforms;
-  final String statCity;
+  final String stackTitle;
   final String contactTitle;
   final String contactText;
   final String contactCta;
+  final String contactCopy;
+  final String contactCopied;
+  final String contactCopyFailed;
   final String contactMailSubject;
-  final String footerRights;
+  final String contactMailBody;
+  final String footerPrivacy;
   final String testerMailSubject;
 
   /// `{app}` замінюється на назву застосунку.
   final String testerMailBody;
 
   static S of(AppLang lang) => switch (lang) {
-        AppLang.uk => _uk,
-        AppLang.en => _en,
-      };
+    AppLang.uk => _uk,
+    AppLang.en => _en,
+  };
 
   static const _uk = S._(
+    pageTitle: 'Miron Studio: мобільні застосунки на Flutter',
     navApps: 'Застосунки',
     navServices: 'Послуги',
-    navAbout: 'Про мене',
+    navAbout: 'Про нас',
     navContact: 'Контакти',
-    navCta: "Зв'язатися",
-    heroBadge: 'Flutter · Android · iOS',
-    heroTagline: 'Мобільні застосунки — власні та на замовлення',
+    navCta: 'Обговорити проєкт',
+    navMenu: 'Меню',
+    heroTitle: 'Застосунки, що вміщаються в кишеню й у життя',
     heroText:
-        'Незалежна студія з Харкова. Створюю планери, фінанси, CRM для майстрів '
-        'та ігри — і допомагаю втілити ваш застосунок від ідеї до публікації.',
-    heroCtaOrder: 'Замовити застосунок',
-    heroCtaApps: 'Мої застосунки',
-    appsTitle: 'Застосунки',
-    appsSubtitle: 'Власні продукти студії',
-    statusTesting: 'Тестування',
-    statusPublished: 'Google Play',
-    btnGooglePlay: 'Google Play',
+        'Ми Miron Studio, студія мобільних застосунків із Харкова. Створюємо власні продукти '
+        'й так само уважно зробимо ваш: від ідеї до публікації в Google Play та App Store.',
+    heroCtaOrder: 'Обговорити проєкт',
+    heroCtaApps: 'Подивитися застосунки',
+    appsTitle: 'Наші застосунки',
+    appsText: 'П’ять власних продуктів. Кожен ми спроєктували, намалювали й запрограмували самі.',
+    statusTesting: 'Закрите тестування',
+    statusPublished: 'У Google Play',
+    btnGooglePlay: 'Відкрити в Google Play',
     btnBecomeTester: 'Хочу протестувати',
     btnPrivacy: 'Конфіденційність',
-    testersTitle: 'Станьте тестувальником',
+    shotOf: 'Екран застосунку {app}',
+    appPrevious: 'Попередній застосунок',
+    appNext: 'Наступний застосунок',
+    testersTitle: 'Спробуйте раніше за всіх',
     testersText:
-        'Застосунки зараз на закритому тестуванні в Google Play. Напишіть мені — '
-        'я додам вашу пошту до тестувальників, і ви першими отримаєте нові версії.',
-    testersCta: 'Написати на пошту',
-    servicesTitle: 'Послуги',
-    servicesSubtitle: 'Від ідеї до публікації в сторах',
+        'Застосунки зараз на закритому тестуванні в Google Play. Напишіть нам, '
+        'і ми додамо вашу пошту до списку тестувальників.',
+    testersCta: 'Стати тестувальником',
+    servicesTitle: 'Що ми зробимо для вас',
     services: [
-      ServiceItem(Icons.phone_iphone_rounded, 'Мобільні застосунки',
-          'Flutter-застосунки для Android та iOS з єдиного коду — швидше й дешевше.'),
-      ServiceItem(Icons.palette_outlined, 'Дизайн інтерфейсу',
-          'Сучасний, зручний UI, адаптований під телефони, планшети й веб.'),
-      ServiceItem(Icons.rocket_launch_outlined, 'Публікація',
-          'Google Play та App Store: сторінка, політики, тестування, реліз.'),
-      ServiceItem(Icons.auto_graph_rounded, 'Підтримка й розвиток',
-          'Оновлення, нові функції, підписки та монетизація після запуску.'),
+      InfoItem(
+        'Застосунок під ключ',
+        'Android та iOS з одного коду на Flutter. Один бюджет замість двох команд.',
+        Icons.phone_iphone_rounded,
+      ),
+      InfoItem(
+        'Дизайн інтерфейсу',
+        'Зрозумілі екрани для телефонів і планшетів, світла й темна теми.',
+        Icons.palette_outlined,
+      ),
+      InfoItem(
+        'Публікація в сторах',
+        'Сторінка застосунку, скриншоти, політика конфіденційності, тестування й реліз.',
+        Icons.rocket_launch_outlined,
+      ),
+      InfoItem(
+        'Розвиток після запуску',
+        'Оновлення, нові функції, підписки та реклама.',
+        Icons.trending_up_rounded,
+      ),
     ],
-    stackTitle: 'Технології',
-    aboutTitle: 'Про мене',
-    aboutSubtitle: 'Олександр Миронюк',
+    processTitle: 'Як ми працюватимемо',
+    process: [
+      InfoItem('Розмова', 'Ви розповідаєте про ідею, ми ставимо запитання й пропонуємо рішення.'),
+      InfoItem('Дизайн', 'Малюємо екрани, і ви бачите застосунок ще до початку розробки.'),
+      InfoItem('Розробка', 'Збираємо робочі версії, які можна поставити на телефон і перевірити.'),
+      InfoItem('Реліз', 'Готуємо сторінку в сторі, проходимо перевірку та публікуємо.'),
+    ],
+    aboutTitle: 'Ідея, дизайн і код в одній студії',
     aboutText:
-        'Flutter-розробник із Харкова. Сам проєктую, програмую та публікую '
-        'застосунки для Android та iOS. Пишу на Clean Architecture + Bloc, '
-        'дбаю про швидкість, чистий код і зручний дизайн.',
-    statApps: 'застосунків',
-    statPlatforms: 'Android та iOS',
-    statCity: 'Харків, Україна',
-    contactTitle: 'Є ідея\nзастосунку?',
-    contactText:
-        'Розкажіть про неї: що має робити застосунок і для кого. '
-        'Я відповім і запропоную, як найкраще її втілити.',
-    contactCta: 'Написати',
+        'Miron Studio створює мобільні застосунки на Flutter. Ми самі проєктуємо, малюємо '
+        'й програмуємо, тож дизайн і код не розходяться. Ваш застосунок пройде той самий '
+        'шлях, що й наші власні: дизайн, код, тестування, вимоги сторів.',
+    stackTitle: 'З чим працюємо',
+    contactTitle: 'Маєте ідею застосунку?',
+    contactText: 'Напишіть, що він має робити й для кого. Відповімо й запропонуємо, з чого почати.',
+    contactCta: 'Написати листа',
+    contactCopy: 'Скопіювати пошту',
+    contactCopied: 'Пошту скопійовано',
+    contactCopyFailed: 'Виділіть адресу вручну',
     contactMailSubject: 'Розробка застосунку',
-    footerRights: 'Усі права захищено.',
+    contactMailBody: 'Вітаю!\n\nЩо має робити застосунок:\nДля кого він:\nБажаний термін:\n',
+    footerPrivacy: 'Політики конфіденційності',
     testerMailSubject: 'Хочу тестувати',
-    testerMailBody:
-        'Привіт! Хочу стати тестувальником {app}.\n'
-        'Моя пошта Google Play: ',
+    testerMailBody: 'Привіт! Хочу стати тестувальником {app}.\nМоя пошта Google Play: ',
   );
 
   static const _en = S._(
+    pageTitle: 'Miron Studio: mobile apps built with Flutter',
     navApps: 'Apps',
     navServices: 'Services',
-    navAbout: 'About',
+    navAbout: 'About us',
     navContact: 'Contact',
-    navCta: 'Get in touch',
-    heroBadge: 'Flutter · Android · iOS',
-    heroTagline: 'Mobile apps — our own and made to order',
+    navCta: 'Discuss a project',
+    navMenu: 'Menu',
+    heroTitle: 'Apps that fit your pocket and your life',
     heroText:
-        'An independent studio from Kharkiv, Ukraine. I build planners, finance '
-        'tools, CRM for beauty masters and games — and help bring your app from '
-        'idea to store release.',
-    heroCtaOrder: 'Order an app',
-    heroCtaApps: 'My apps',
-    appsTitle: 'Apps',
-    appsSubtitle: "The studio's own products",
-    statusTesting: 'Testing',
-    statusPublished: 'Google Play',
-    btnGooglePlay: 'Google Play',
+        'We are Miron Studio, a mobile app studio from Kharkiv, Ukraine. We build our own products '
+        'and will take the same care with yours, from idea to Google Play and the App Store.',
+    heroCtaOrder: 'Discuss a project',
+    heroCtaApps: 'See the apps',
+    appsTitle: 'Our apps',
+    appsText: 'Five products of our own. We planned, designed and coded each one ourselves.',
+    statusTesting: 'Closed testing',
+    statusPublished: 'On Google Play',
+    btnGooglePlay: 'Open in Google Play',
     btnBecomeTester: 'Join testing',
     btnPrivacy: 'Privacy',
-    testersTitle: 'Become a tester',
+    shotOf: '{app} app screen',
+    appPrevious: 'Previous app',
+    appNext: 'Next app',
+    testersTitle: 'Try them before everyone else',
     testersText:
-        'The apps are in closed testing on Google Play. Send me a message — '
-        "I'll add your email to the testers and you'll get new versions first.",
-    testersCta: 'Send an email',
-    servicesTitle: 'Services',
-    servicesSubtitle: 'From idea to store release',
+        'The apps are in closed testing on Google Play. Write to us '
+        "and we'll add your email to the tester list.",
+    testersCta: 'Become a tester',
+    servicesTitle: 'What we can do for you',
     services: [
-      ServiceItem(Icons.phone_iphone_rounded, 'Mobile apps',
-          'Flutter apps for Android and iOS from a single codebase — faster and cheaper.'),
-      ServiceItem(Icons.palette_outlined, 'UI design',
-          'Modern, friendly UI that adapts to phones, tablets and the web.'),
-      ServiceItem(Icons.rocket_launch_outlined, 'Publishing',
-          'Google Play and App Store: listing, policies, testing, release.'),
-      ServiceItem(Icons.auto_graph_rounded, 'Support & growth',
-          'Updates, new features, subscriptions and monetization after launch.'),
+      InfoItem(
+        'A complete app',
+        'Android and iOS from one Flutter codebase. One budget instead of two teams.',
+        Icons.phone_iphone_rounded,
+      ),
+      InfoItem(
+        'Interface design',
+        'Clear screens for phones and tablets, in light and dark themes.',
+        Icons.palette_outlined,
+      ),
+      InfoItem(
+        'Store release',
+        'Store listing, screenshots, privacy policy, testing and launch.',
+        Icons.rocket_launch_outlined,
+      ),
+      InfoItem(
+        'Growth after launch',
+        'Updates, new features, subscriptions and ads.',
+        Icons.trending_up_rounded,
+      ),
     ],
-    stackTitle: 'Tech stack',
-    aboutTitle: 'About',
-    aboutSubtitle: 'Alexander Mironyuk',
+    processTitle: 'How we will work',
+    process: [
+      InfoItem('Talk', 'You describe the idea, we ask questions and suggest a solution.'),
+      InfoItem('Design', 'We draw the screens, so you see the app before development starts.'),
+      InfoItem('Development', 'We build working versions you can install on your phone and try.'),
+      InfoItem('Release', 'We prepare the store listing, pass the review and publish.'),
+    ],
+    aboutTitle: 'Idea, design and code in one studio',
     aboutText:
-        'Flutter developer from Kharkiv. I design, code and publish apps for '
-        'Android and iOS myself, using Clean Architecture + Bloc, with a focus '
-        'on speed, clean code and friendly design.',
-    statApps: 'apps',
-    statPlatforms: 'Android & iOS',
-    statCity: 'Kharkiv, Ukraine',
-    contactTitle: 'Have an app\nidea?',
+        'Miron Studio builds mobile apps with Flutter. We plan, design and code in-house, '
+        'so the design and the code stay in step. Your app will go the same way '
+        'as our own: design, code, testing, store requirements.',
+    stackTitle: 'What we work with',
+    contactTitle: 'Have an app idea?',
     contactText:
-        'Tell me about it: what the app should do and who it is for. '
-        "I'll reply and suggest the best way to build it.",
-    contactCta: 'Write to me',
+        "Tell us what it should do and who it's for. We'll reply and suggest where to start.",
+    contactCta: 'Write an email',
+    contactCopy: 'Copy the address',
+    contactCopied: 'Address copied',
+    contactCopyFailed: 'Select the address above',
     contactMailSubject: 'App development',
-    footerRights: 'All rights reserved.',
+    contactMailBody: 'Hello,\n\nWhat the app should do:\nWho it is for:\nPreferred timeline:\n',
+    footerPrivacy: 'Privacy policies',
     testerMailSubject: 'I want to test',
-    testerMailBody:
-        'Hi! I would like to become a tester of {app}.\n'
-        'My Google Play email: ',
+    testerMailBody: 'Hi! I would like to become a tester of {app}.\nMy Google Play email: ',
   );
 }

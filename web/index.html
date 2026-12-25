@@ -1,69 +1,112 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-  <!--
-    $FLUTTER_BASE_HREF підставляється під час `flutter build web --base-href ...`.
-    Для GitHub Pages це "/назва-репо/" або "/" для свого домену чи репо *.github.io.
-  -->
+  <!-- Base href підставляє `flutter build web --base-href ...`. -->
   <base href="$FLUTTER_BASE_HREF">
 
   <meta charset="UTF-8">
-  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0B1F1E">
 
-  <title>Miron Studio — мобільні застосунки</title>
-  <meta name="description" content="Miron Studio — незалежна студія мобільних застосунків з Харкова: Pocket Brain, Slotly, Lumina, Mint Brain, Cyber Brick. Flutter, Android та iOS.">
+  <title>Miron Studio: мобільні застосунки на Flutter</title>
+  <meta name="description" content="Miron Studio, студія мобільних застосунків із Харкова. Власні застосунки Pocket Brain, Slotly, Lumina, Mint Brain, Cyber Brick і розробка на замовлення для Android та iOS.">
+  <link rel="canonical" href="https://mironalikc.github.io/">
 
-  <!-- Прев'ю для посилань у Telegram, Viber, соцмережах -->
-  <meta property="og:title" content="Miron Studio">
-  <meta property="og:description" content="Прості застосунки для щоденного життя. Flutter · Android · iOS.">
+  <!-- Прев'ю для посилань у Telegram, Viber, соцмережах: лише повні адреси -->
   <meta property="og:type" content="website">
-  <meta property="og:image" content="icons/Icon-512.png">
+  <meta property="og:site_name" content="Miron Studio">
+  <meta property="og:url" content="https://mironalikc.github.io/">
+  <meta property="og:title" content="Miron Studio: мобільні застосунки на Flutter">
+  <meta property="og:description" content="Власні застосунки та розробка на замовлення: від ідеї до публікації в Google Play та App Store.">
+  <meta property="og:image" content="https://mironalikc.github.io/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
   <link rel="manifest" href="manifest.json">
 
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Miron Studio",
+    "url": "https://mironalikc.github.io/",
+    "image": "https://mironalikc.github.io/og.jpg",
+    "email": "mironyuk.apps@gmail.com",
+    "description": "Розробка мобільних застосунків на Flutter для Android та iOS.",
+    "address": { "@type": "PostalAddress", "addressLocality": "Харків", "addressCountry": "UA" },
+    "sameAs": ["https://github.com/MironAlikc"]
+  }
+  </script>
+
   <style>
     html, body { margin: 0; height: 100%; background: #0B1F1E; }
-    /* Заставка, поки вантажиться Flutter */
+    /* Заставка з текстом, поки вантажиться Flutter */
     #loader {
-      position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+      position: fixed; inset: 0; display: flex; flex-direction: column; justify-content: center;
+      gap: 20px; padding: 24px; max-width: 640px; margin: 0 auto;
+      color: #F0FAF9; font: 18px/1.55 system-ui, sans-serif;
     }
-    #loader div {
-      width: 64px; height: 64px; border-radius: 18px;
-      background: linear-gradient(135deg, #5FE3DE, #0ABAB5); box-shadow: 0 0 40px rgba(10,186,181,.5);
-      color: #0E2A2A; font: 800 34px/64px system-ui, sans-serif; text-align: center;
-      animation: pulse 1.2s ease-in-out infinite;
+    #loader b {
+      width: 56px; height: 56px; border-radius: 16px; background: #0ABAB5;
+      color: #06211F; font: 800 28px/56px system-ui, sans-serif; text-align: center;
     }
-    @keyframes pulse { 50% { transform: scale(0.9); opacity: 0.7; } }
+    #loader h1 { margin: 0; font-size: clamp(26px, 6vw, 40px); line-height: 1.15; }
+    #loader p { margin: 0; color: #A5C2C0; }
+    #loader a { color: #5FE3DE; }
+    #loader i { height: 4px; border-radius: 2px; background: #1D423F; overflow: hidden; }
+    #loader i::after {
+      content: ""; display: block; width: 35%; height: 100%; border-radius: 2px;
+      background: #0ABAB5; animation: run 1.3s ease-in-out infinite;
+    }
+    @keyframes run { from { transform: translateX(-100%); } to { transform: translateX(290%); } }
+    @media (prefers-reduced-motion: reduce) { #loader i::after { animation: none; } }
   </style>
 </head>
 <body>
-  <div id="loader"><div>M</div></div>
-
-  <!-- Текстова версія для пошукових систем і браузерів без JavaScript -->
-  <noscript>
+  <div id="loader">
+    <b aria-hidden="true">M</b>
     <h1>Miron Studio</h1>
-    <p>Мобільні застосунки Олександра Миронюка, Харків, Україна.</p>
-    <ul>
-      <li>Pocket Brain — задачі, нотатки й тижневий план. <a href="pocket-brain/privacy.html">Політика конфіденційності</a></li>
-      <li>Slotly — запис і база клієнтів для майстрів краси. <a href="slotly/privacy.html">Політика конфіденційності</a></li>
-      <li>Lumina — бюджет і витрати. <a href="https://mironalikc.github.io/lumina-legal/privacy.html">Політика конфіденційності</a></li>
-      <li>Mint Brain — судоку. <a href="mint-brain/privacy.html">Політика конфіденційності</a></li>
-      <li>Cyber Brick — ретро-аркада. <a href="cyber-brick/privacy.html">Політика конфіденційності</a></li>
-    </ul>
-    <p>Контакт: <a href="mailto:mironyuk.apps@gmail.com">mironyuk.apps@gmail.com</a></p>
-  </noscript>
+    <p>Мобільні застосунки на Flutter. Mobile apps built with Flutter.</p>
+    <i aria-hidden="true"></i>
+    <p id="loader-help" role="status" hidden>
+      Сайт завантажується надто довго. Оновіть сторінку або напишіть нам.
+      This is taking too long. Reload the page or write to us:
+      <a href="mailto:mironyuk.apps@gmail.com">mironyuk.apps@gmail.com</a>
+    </p>
+    <!-- Повна текстова версія для браузерів без JavaScript -->
+    <noscript>
+      <style>#loader { position: static; } #loader i { display: none; }</style>
+      <p>Студія мобільних застосунків із Харкова. Власні застосунки та розробка на замовлення.</p>
+      <ul>
+        <li>Pocket Brain: планувальник і нотатки. <a href="pocket-brain/privacy.html">Політика конфіденційності</a></li>
+        <li>Slotly: записи й клієнти для майстрів краси. <a href="slotly/privacy.html">Політика конфіденційності</a></li>
+        <li>Lumina: бюджет і витрати. <a href="https://mironalikc.github.io/lumina-legal/privacy.html">Політика конфіденційності</a></li>
+        <li>Mint Brain: судоку. <a href="mint-brain/privacy.html">Політика конфіденційності</a></li>
+        <li>Cyber Brick: ретро-аркада. <a href="cyber-brick/privacy.html">Політика конфіденційності</a></li>
+      </ul>
+      <p>Пошта: <a href="mailto:mironyuk.apps@gmail.com">mironyuk.apps@gmail.com</a></p>
+    </noscript>
+  </div>
 
   <script>
+    // Якщо сайт не завантажився, показуємо пошту замість вічної заставки.
+    var slow = setTimeout(showHelp, 20000);
+    function showHelp() {
+      var h = document.getElementById('loader-help');
+      if (h) h.hidden = false;
+    }
     // Ховаємо заставку після першого кадру Flutter.
     window.addEventListener('flutter-first-frame', function () {
+      clearTimeout(slow);
       var l = document.getElementById('loader');
       if (l) l.remove();
     });
   </script>
-  <script src="flutter_bootstrap.js" async></script>
+  <script src="flutter_bootstrap.js" async onerror="showHelp()"></script>
 </body>
 </html>

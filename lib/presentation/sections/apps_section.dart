@@ -1,38 +1,113 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/l10n/app_lang.dart';
+import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_theme.dart';
+import '../../core/utils/links.dart';
 import '../../data/studio_apps.dart';
-import '../widgets/app_card.dart';
-import '../widgets/equal_height_grid.dart';
+import '../widgets/app_panel.dart';
+import '../widgets/heading.dart';
+import '../widgets/motion.dart';
 import '../widgets/responsive.dart';
-import '../widgets/section_header.dart';
 
+/// Вітрина: три великі панелі, далі ігри парою і запрошення до тестування.
 class AppsSection extends StatelessWidget {
   const AppsSection({super.key});
+
+  static const _large = 3;
 
   @override
   Widget build(BuildContext context) {
     final s = context.s;
-    return ContentBox(
-      maxWidth: 1280,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 96),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SectionHeader(title: s.appsTitle, subtitle: s.appsSubtitle),
-            const SizedBox(height: 56),
-            EqualHeightGrid(
-              columnsFor: (w) => w >= 1000
-                  ? 3
-                  : w >= 640
-                      ? 2
-                      : 1,
-              children: [for (final app in studioApps) AppCard(app: app)],
-            ),
-          ],
+    final small = studioApps.skip(_large).toList();
+    const gap = SizedBox(height: 24, width: 24);
+
+    return ColoredBox(
+      color: AppColors.bgDeep,
+      child: ContentBox(
+        child: Padding(
+          padding: EdgeInsets.symmetric(vertical: context.sectionPadding),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              SectionTitle(s.appsTitle),
+              const SizedBox(height: 16),
+              Text(s.appsText, style: AppTheme.body(size: 18)),
+              const SizedBox(height: 40),
+              for (final (i, app) in studioApps.take(_large).indexed) ...[
+                Reveal(
+                  child: AppPanel(app: app, reversed: i.isOdd),
+                ),
+                gap,
+              ],
+              if (context.isMobile)
+                for (final app in small) ...[Reveal(child: AppPanel(app: app, compact: true)), gap]
+              else
+                for (var i = 0; i < small.length; i += 2) ...[
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Reveal(child: AppPanel(app: small[i], compact: true)),
+                      ),
+                      gap,
+                      Expanded(
+                        child: i + 1 < small.length
+                            ? Reveal(child: AppPanel(app: small[i + 1], compact: true))
+                            : const SizedBox(),
+                      ),
+                    ],
+                  ),
+                  gap,
+                ],
+              if (studioApps.any((a) => !a.published)) const _Testers(),
+            ],
+          ),
         ),
       ),
+    );
+  }
+}
+
+/// Запрошення для тестувальників (потрібно 12 для виходу в продакшен).
+/// Зникає саме, коли всі застосунки опубліковані.
+class _Testers extends StatelessWidget {
+  const _Testers();
+
+  @override
+  Widget build(BuildContext context) {
+    final s = context.s;
+    final stacked = context.isMobile;
+
+    final text = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Semantics(
+          headingLevel: 3,
+          child: Text(s.testersTitle, style: AppTheme.heading(size: stacked ? 21 : 26)),
+        ),
+        const SizedBox(height: 12),
+        Text(s.testersText, style: AppTheme.body()),
+      ],
+    );
+    final button = OutlinedButton(
+      onPressed: () => Links.mail(subject: s.testerMailSubject),
+      child: Text(s.testersCta),
+    );
+
+    return Padding(
+      padding: const EdgeInsets.only(top: 32),
+      child: stacked
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [text, const SizedBox(height: 24), button],
+            )
+          : Row(
+              children: [
+                Expanded(child: text),
+                const SizedBox(width: 48),
+                button,
+              ],
+            ),
     );
   }
 }

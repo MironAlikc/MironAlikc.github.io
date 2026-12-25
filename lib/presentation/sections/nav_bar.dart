@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/l10n/app_lang.dart';
 import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_theme.dart';
 import '../widgets/responsive.dart';
 import '../widgets/studio_logo.dart';
 
@@ -32,65 +33,59 @@ class NavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = context.s;
-    final mobile = context.isMobile;
-    final compact = mobile || context.isTablet;
-    final labelStyle = Theme.of(context).textTheme.labelLarge;
+    final compact = !context.isDesktop;
 
-    return AnimatedContainer(
-      duration: const Duration(milliseconds: 200),
+    return DecoratedBox(
       decoration: BoxDecoration(
-        color: AppColors.bg.withValues(alpha: 0.96),
-        border: Border(
-          bottom: BorderSide(color: elevated ? AppColors.line : Colors.transparent),
-        ),
+        color: AppColors.bg,
+        border: Border(bottom: BorderSide(color: elevated ? AppColors.line : AppColors.bg)),
       ),
-      child: SafeArea(
-        bottom: false,
-        child: ContentBox(
-          maxWidth: 1280,
-          child: SizedBox(
-            height: 80,
-            child: Row(
-              children: [
-                StudioLogo(showName: context.screenWidth > 380),
-                const Spacer(),
-                if (!compact) ...[
-                  for (var i = 0; i < items.length; i++)
-                    TextButton(
-                      onPressed: items[i].onTap,
-                      child: Text(
-                        items[i].label.toUpperCase(),
-                        style: labelStyle?.copyWith(
-                          letterSpacing: 1,
-                          fontWeight: FontWeight.w600,
-                          color: i == activeIndex ? AppColors.neon : AppColors.text,
+      child: ContentBox(
+        child: SizedBox(
+          height: context.isMobile ? 68 : 80,
+          child: Row(
+            children: [
+              StudioLogo(showName: context.screenWidth >= 350),
+              const Spacer(),
+              if (!compact) ...[
+                for (final (i, item) in items.indexed)
+                  TextButton(
+                    style: TextButton.styleFrom(
+                      foregroundColor: i == activeIndex ? AppColors.neon : AppColors.text,
+                    ),
+                    onPressed: item.onTap,
+                    child: Text(item.label),
+                  ),
+                const SizedBox(width: 12),
+              ],
+              const _LangSwitch(),
+              if (!compact) ...[
+                const SizedBox(width: 16),
+                FilledButton(
+                  style: FilledButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                  ),
+                  onPressed: onCta,
+                  child: Text(s.navCta),
+                ),
+              ] else
+                PopupMenuButton<VoidCallback>(
+                  tooltip: s.navMenu,
+                  position: PopupMenuPosition.under,
+                  icon: const Icon(Icons.menu_rounded, color: AppColors.text),
+                  onSelected: (action) => action(),
+                  itemBuilder: (_) => [
+                    for (final item in items)
+                      PopupMenuItem(
+                        value: item.onTap,
+                        child: Text(
+                          item.label,
+                          style: AppTheme.body(weight: FontWeight.w600, color: AppColors.text),
                         ),
                       ),
-                    ),
-                  const SizedBox(width: 16),
-                ],
-                const _LangSwitch(),
-                if (!compact) ...[
-                  const SizedBox(width: 16),
-                  OutlinedButton(
-                    style: OutlinedButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 16),
-                    ),
-                    onPressed: onCta,
-                    child: Text(s.navCta.toUpperCase()),
-                  ),
-                ],
-                if (compact)
-                  PopupMenuButton<VoidCallback>(
-                    icon: const Icon(Icons.menu_rounded, color: AppColors.neon),
-                    onSelected: (action) => action(),
-                    itemBuilder: (_) => [
-                      for (final item in items)
-                        PopupMenuItem(value: item.onTap, child: Text(item.label)),
-                    ],
-                  ),
-              ],
-            ),
+                  ],
+                ),
+            ],
           ),
         ),
       ),
@@ -98,45 +93,16 @@ class NavBar extends StatelessWidget {
   }
 }
 
+/// Одна кнопка показує мову, на яку можна перемкнутися.
 class _LangSwitch extends StatelessWidget {
   const _LangSwitch();
 
   @override
   Widget build(BuildContext context) {
-    final current = context.lang;
-    return Container(
-      padding: const EdgeInsets.all(3),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.line),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          for (final lang in AppLang.values)
-            GestureDetector(
-              onTap: () => LangScope.select(context, lang),
-              child: MouseRegion(
-                cursor: SystemMouseCursors.click,
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 180),
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                  decoration: BoxDecoration(
-                    color: lang == current ? AppColors.tiffany : Colors.transparent,
-                    borderRadius: BorderRadius.circular(9),
-                  ),
-                  child: Text(
-                    lang.label,
-                    style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                          fontWeight: FontWeight.w800,
-                          color: lang == current ? AppColors.onTiffany : AppColors.textMuted,
-                        ),
-                  ),
-                ),
-              ),
-            ),
-        ],
-      ),
+    final other = context.lang == AppLang.uk ? AppLang.en : AppLang.uk;
+    return TextButton(
+      onPressed: () => LangScope.select(context, other),
+      child: Text(other.label, semanticsLabel: other == AppLang.en ? 'English' : 'Українська'),
     );
   }
 }

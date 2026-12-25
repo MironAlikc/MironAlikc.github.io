@@ -11,31 +11,27 @@ class AppIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final radius = BorderRadius.circular(size * 0.24);
-    return DecoratedBox(
+    // Біла рамка відділяє іконку від панелі того ж кольору.
+    return Container(
+      padding: const EdgeInsets.all(3),
       decoration: BoxDecoration(
-        borderRadius: radius,
-        boxShadow: [
-          BoxShadow(
-            color: app.accent.withValues(alpha: 0.28),
-            blurRadius: 18,
-            offset: const Offset(0, 8),
-          ),
-        ],
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(size * 0.28),
       ),
       child: ClipRRect(
-        borderRadius: radius,
+        borderRadius: BorderRadius.circular(size * 0.24),
         child: Image.asset(
           app.icon,
           width: size,
           height: size,
           fit: BoxFit.cover,
+          excludeFromSemantics: true,
           filterQuality: FilterQuality.medium,
           errorBuilder: (_, _, _) => Container(
             width: size,
             height: size,
-            color: app.accent,
-            child: Icon(app.fallbackIcon, color: Colors.white, size: size * 0.5),
+            color: app.field,
+            child: Icon(app.fallbackIcon, color: app.ink, size: size * 0.5),
           ),
         ),
       ),

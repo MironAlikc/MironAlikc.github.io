@@ -41,6 +41,9 @@ class _PhoneCarouselState extends State<PhoneCarousel> with SingleTickerProvider
   int _target = 0;
   DateTime _lastWheel = DateTime(0);
 
+  /// Нахил за курсором: від -1 до 1 по кожній осі.
+  Offset _tilt = Offset.zero;
+
   /// Далі цієї відстані від центру телефон повністю прозорий.
   static const _visible = 1.6;
 
@@ -102,7 +105,7 @@ class _PhoneCarouselState extends State<PhoneCarousel> with SingleTickerProvider
     return raw > _count / 2 ? raw - _count : raw;
   }
 
-  Widget _phone(int index, double offset, double center) {
+  Widget _phone(int index, double offset, double center, Offset tilt) {
     final distance = offset.abs();
     final near = distance.clamp(0.0, 1.0);
     final far = (distance - 1).clamp(0.0, 1.0);
@@ -110,7 +113,14 @@ class _PhoneCarouselState extends State<PhoneCarousel> with SingleTickerProvider
     final dx = offset.sign * widget.spread * (near + far * 0.25);
     final app = widget.apps[index];
 
-    Widget phone = PhoneFrame(app: app, width: width);
+    // Сусідні телефони розвернуті до центру, усі разом нахиляються за курсором.
+    final turn = -offset.sign * (0.5 * near + 0.15 * far) + tilt.dx * 0.2;
+    Widget phone = _Phone3D(
+      width: width,
+      turnX: -tilt.dy * 0.12,
+      turnY: turn,
+      child: PhoneFrame(app: app, width: width),
+    );
     if (far > 0) phone = Opacity(opacity: 1 - far / (_visible - 1), child: phone);
 
     return Positioned(
@@ -137,6 +147,14 @@ class _PhoneCarouselState extends State<PhoneCarousel> with SingleTickerProvider
         onPointerSignal: _onSignal,
         child: MouseRegion(
           cursor: SystemMouseCursors.grab,
+          onHover: (e) {
+            if (MediaQuery.disableAnimationsOf(context)) return;
+            final p = e.localPosition;
+            setState(() {
+              _tilt = Offset(p.dx / box.maxWidth * 2 - 1, p.dy / box.maxHeight * 2 - 1);
+            });
+          },
+          onExit: (_) => setState(() => _tilt = Offset.zero),
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             excludeFromSemantics: true,
@@ -148,21 +166,27 @@ class _PhoneCarouselState extends State<PhoneCarousel> with SingleTickerProvider
               clipBehavior: Clip.none,
               children: [
                 Positioned.fill(
-                  child: AnimatedBuilder(
-                    animation: _position,
-                    builder: (context, _) {
-                      final phones = [
-                        for (var i = 0; i < _count; i++)
-                          if (_offsetOf(i) case final offset when offset.abs() < _visible)
-                            (index: i, offset: offset),
-                      ]..sort((a, b) => b.offset.abs().compareTo(a.offset.abs()));
-                      return Stack(
-                        clipBehavior: Clip.none,
-                        children: [
-                          for (final p in phones) _phone(p.index, p.offset, box.maxWidth / 2),
-                        ],
-                      );
-                    },
+                  child: TweenAnimationBuilder(
+                    tween: Tween<Offset>(end: _tilt),
+                    duration: const Duration(milliseconds: 260),
+                    curve: Curves.easeOut,
+                    builder: (context, tilt, _) => AnimatedBuilder(
+                      animation: _position,
+                      builder: (context, _) {
+                        final phones = [
+                          for (var i = 0; i < _count; i++)
+                            if (_offsetOf(i) case final offset when offset.abs() < _visible)
+                              (index: i, offset: offset),
+                        ]..sort((a, b) => b.offset.abs().compareTo(a.offset.abs()));
+                        return Stack(
+                          clipBehavior: Clip.none,
+                          children: [
+                            for (final p in phones)
+                              _phone(p.index, p.offset, box.maxWidth / 2, tilt),
+                          ],
+                        );
+                      },
+                    ),
                   ),
                 ),
                 Positioned(
@@ -183,6 +207,52 @@ class _PhoneCarouselState extends State<PhoneCarousel> with SingleTickerProvider
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// Телефон у просторі: перспектива, поворот і товщина корпусу.
+class _Phone3D extends StatelessWidget {
+  const _Phone3D({
+    required this.width,
+    required this.turnX,
+    required this.turnY,
+    required this.child,
+  });
+
+  final double width;
+  final double turnX;
+  final double turnY;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final depth = width * 0.075;
+    const layers = 7;
+    return Transform(
+      alignment: Alignment.center,
+      transform: Matrix4.identity()
+        ..setEntry(3, 2, 0.32 / width)
+        ..rotateX(turnX)
+        ..rotateY(turnY),
+      child: Stack(
+        children: [
+          // Шари корпусу позаду екрана: під кутом вони складаються в бічну грань.
+          for (var i = layers; i > 0; i--)
+            Positioned.fill(
+              child: Transform(
+                transform: Matrix4.translationValues(0, 0, depth * i / layers),
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: i == layers ? const Color(0xFF1B2726) : const Color(0xFF566866),
+                    borderRadius: BorderRadius.circular(width * 0.15),
+                  ),
+                ),
+              ),
+            ),
+          child,
+        ],
       ),
     );
   }

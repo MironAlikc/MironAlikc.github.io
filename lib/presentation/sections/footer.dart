@@ -61,7 +61,7 @@ class Footer extends StatelessWidget {
             const SizedBox(height: 20),
             privacy,
             const SizedBox(height: 12),
-            Text('© ${DateTime.now().year} Miron Studio', style: AppTheme.body(size: 15)),
+            Text('© ${DateTime.now().year} MirPixel', style: AppTheme.body(size: 15)),
           ],
         ),
       ),

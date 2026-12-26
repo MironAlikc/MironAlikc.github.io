@@ -7,5 +7,5 @@ void main() {
   WidgetsFlutterBinding.ensureInitialized();
   // Текст сайту потрапляє в DOM: його бачать скрінрідери й пошукові системи.
   SemanticsBinding.instance.ensureSemantics();
-  runApp(const MironStudioApp());
+  runApp(const MirPixelApp());
 }

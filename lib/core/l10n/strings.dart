@@ -110,7 +110,7 @@ class S {
   };
 
   static const _uk = S._(
-    pageTitle: 'Miron Studio: мобільні застосунки на Flutter',
+    pageTitle: 'MirPixel: мобільні застосунки на Flutter',
     navApps: 'Застосунки',
     navServices: 'Послуги',
     navAbout: 'Про нас',
@@ -119,7 +119,7 @@ class S {
     navMenu: 'Меню',
     heroTitle: 'Застосунки, що вміщаються в кишеню й у життя',
     heroText:
-        'Ми Miron Studio, студія мобільних застосунків із Харкова. Створюємо власні продукти '
+        'Ми MirPixel, студія мобільних застосунків з України. Створюємо власні продукти '
         'й так само уважно зробимо ваш: від ідеї до публікації в Google Play та App Store.',
     heroCtaOrder: 'Обговорити проєкт',
     heroCtaApps: 'Подивитися застосунки',
@@ -170,7 +170,7 @@ class S {
     ],
     aboutTitle: 'Ідея, дизайн і код в одній студії',
     aboutText:
-        'Miron Studio створює мобільні застосунки на Flutter. Ми самі проєктуємо, малюємо '
+        'MirPixel створює мобільні застосунки на Flutter. Ми самі проєктуємо, малюємо '
         'й програмуємо, тож дизайн і код не розходяться. Ваш застосунок пройде той самий '
         'шлях, що й наші власні: дизайн, код, тестування, вимоги сторів.',
     stackTitle: 'З чим працюємо',
@@ -188,7 +188,7 @@ class S {
   );
 
   static const _en = S._(
-    pageTitle: 'Miron Studio: mobile apps built with Flutter',
+    pageTitle: 'MirPixel: mobile apps built with Flutter',
     navApps: 'Apps',
     navServices: 'Services',
     navAbout: 'About us',
@@ -197,7 +197,7 @@ class S {
     navMenu: 'Menu',
     heroTitle: 'Apps that fit your pocket and your life',
     heroText:
-        'We are Miron Studio, a mobile app studio from Kharkiv, Ukraine. We build our own products '
+        'We are MirPixel, a mobile app studio from Ukraine. We build our own products '
         'and will take the same care with yours, from idea to Google Play and the App Store.',
     heroCtaOrder: 'Discuss a project',
     heroCtaApps: 'See the apps',
@@ -248,7 +248,7 @@ class S {
     ],
     aboutTitle: 'Idea, design and code in one studio',
     aboutText:
-        'Miron Studio builds mobile apps with Flutter. We plan, design and code in-house, '
+        'MirPixel builds mobile apps with Flutter. We plan, design and code in-house, '
         'so the design and the code stay in step. Your app will go the same way '
         'as our own: design, code, testing, store requirements.',
     stackTitle: 'What we work with',

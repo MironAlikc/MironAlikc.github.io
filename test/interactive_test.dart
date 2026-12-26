@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:miron_studio/app.dart';
 import 'package:miron_studio/core/l10n/app_lang.dart';
 import 'package:miron_studio/core/l10n/extra_strings.dart';
+import 'package:miron_studio/presentation/voxel/voxel_stage.dart';
 
 /// Вікна, конструктор і розкривні блоки працюють і вміщаються на екрані.
 void main() {
@@ -21,7 +22,7 @@ void main() {
       tester.platformDispatcher.textScaleFactorTestValue = 0.75;
       addTearDown(tester.view.reset);
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-      await tester.pumpWidget(const MironStudioApp());
+      await tester.pumpWidget(const MirPixelApp());
       await tester.pump();
 
       Future<void> settle() async {
@@ -62,6 +63,12 @@ void main() {
       expect(either(X.serviceDetails[0][0]), findsOneWidget);
       await tap(either(X.faq[0].$1));
       expect(either(X.faq[0].$2), findsOneWidget);
+
+      // Світ із пікселів: усі фігури, натискання на саму сцену.
+      for (final shape in X.worldShapes.reversed) {
+        await tap(either(shape).last);
+      }
+      await tap(find.byType(VoxelStage));
 
       // Конструктор: усі функції вміщаються на екрані телефону.
       for (final icon in const [

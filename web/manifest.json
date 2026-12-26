@@ -1,11 +1,11 @@
 {
-  "name": "Miron Studio",
-  "short_name": "Miron Studio",
+  "name": "MirPixel",
+  "short_name": "MirPixel",
   "start_url": ".",
   "display": "standalone",
   "background_color": "#0B1F1E",
   "theme_color": "#0B1F1E",
-  "description": "Мобільні застосунки Miron Studio — Flutter, Android та iOS.",
+  "description": "Мобільні застосунки MirPixel — Flutter, Android та iOS.",
   "orientation": "any",
   "prefer_related_applications": false,
   "icons": [

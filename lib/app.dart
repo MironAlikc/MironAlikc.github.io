@@ -6,14 +6,14 @@ import 'core/utils/keyboard_nav.dart';
 import 'core/utils/page_lang.dart';
 import 'presentation/home_page.dart';
 
-class MironStudioApp extends StatefulWidget {
-  const MironStudioApp({super.key});
+class MirPixelApp extends StatefulWidget {
+  const MirPixelApp({super.key});
 
   @override
-  State<MironStudioApp> createState() => _MironStudioAppState();
+  State<MirPixelApp> createState() => _MirPixelAppState();
 }
 
-class _MironStudioAppState extends State<MironStudioApp> {
+class _MirPixelAppState extends State<MirPixelApp> {
   late final ValueNotifier<AppLang> _lang = ValueNotifier(_initialLang());
 
   @override

@@ -1,4 +1,4 @@
-# Miron Studio
+# MirPixel
 
 Сайт-візитка студії: власні застосунки + послуги розробки на замовлення.
 Фон `#0B1F1E`, акцент Tiffany `#0ABAB5`, кольорові панелі застосунків.
@@ -36,6 +36,7 @@ lib/
     home_page.dart
     sections/   nav_bar, hero, apps, demo, services, builder, about, contact, footer
     game/       brick_game (правила), brick_view (вікно гри)
+    voxel/      voxel_shapes (фігури з кубиків), voxel_stage (3D-сцена), pixel_world (блок на сторінці)
     widgets/    app_panel, phone_frame, app_icon, studio_logo, heading, web_link, responsive
 assets/
   icons/        іконки застосунків 256×256
@@ -68,16 +69,16 @@ web/
 
 ## Деплой на GitHub Pages
 
-1. Створи **публічний** репозиторій (напр. `miron-studio`) і запуш проєкт у гілку `main`.
+1. Створи **публічний** репозиторій (напр. `mirpixel`) і запуш проєкт у гілку `main`.
 2. **Settings → Pages → Source: GitHub Actions.**
 3. Кожен push у `main` автоматично збирає й публікує сайт (`.github/workflows/deploy.yml`).
 
 Якщо назвати репозиторій `mironalikc.github.io`, сайт буде в корені:
 `https://mironalikc.github.io/`.
 
-### Свій домен (напр. miron.studio)
+### Свій домен (напр. mirpixel.com)
 
-1. Створи файл `web/CNAME` з одним рядком: `miron.studio`.
+1. Створи файл `web/CNAME` з одним рядком: `mirpixel.com`.
 2. У DNS домену додай записи для GitHub Pages, у Settings → Pages вкажи домен.
 3. Workflow сам побачить `CNAME` і збере сайт з `--base-href /`.
 4. В `index.html`, `robots.txt` і `sitemap.xml` заміни `https://mironalikc.github.io/` на новий домен.

@@ -19,7 +19,7 @@ void main() {
       addTearDown(tester.view.reset);
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
 
-      await tester.pumpWidget(const MironStudioApp());
+      await tester.pumpWidget(const MirPixelApp());
       await tester.pump();
       expect(tester.takeException(), isNull);
 

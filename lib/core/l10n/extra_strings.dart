@@ -32,6 +32,21 @@ abstract final class X {
   static const demoYes = LText(uk: 'Так', en: 'Yes');
   static const demoNo = LText(uk: 'Ні', en: 'No');
 
+  // Світ із пікселів
+  static const worldLabel = LText(
+    uk: 'Об’ємна планета, складена з кубиків-пікселів',
+    en: 'A 3D planet made of pixel cubes',
+  );
+  static const worldShapes = [
+    LText(uk: 'Планета', en: 'Planet'),
+    LText(uk: 'Логотип', en: 'Logo'),
+    LText(uk: 'Телефон', en: 'Phone'),
+  ];
+  static const worldHint = LText(
+    uk: 'Білий піксель на планеті: це ми, в Україні. Покрутіть її або натисніть.',
+    en: 'The white pixel on the planet is us, in Ukraine. Spin it or tap it.',
+  );
+
   // Гра
   static const play = LText(uk: 'Зіграти тут', en: 'Play here');
   static const gameScore = LText(uk: 'РАХУНОК', en: 'SCORE');

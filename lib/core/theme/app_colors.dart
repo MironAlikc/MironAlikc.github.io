@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Фірмова палітра Miron Studio: темний бірюзовий фон + Tiffany.
+/// Фірмова палітра MirPixel: темний бірюзовий фон + Tiffany.
 abstract final class AppColors {
   // Акценти
   static const tiffany = Color(0xFF0ABAB5);

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/l10n/app_lang.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
+import '../voxel/pixel_world.dart';
 import '../widgets/heading.dart';
 import '../widgets/responsive.dart';
 
@@ -75,16 +76,26 @@ class AboutSection extends StatelessWidget {
         padding: EdgeInsets.symmetric(vertical: context.sectionPadding),
         child: context.isDesktop
             ? Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  Expanded(flex: 7, child: text),
-                  const SizedBox(width: 72),
-                  Expanded(flex: 5, child: stack),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [text, const SizedBox(height: 48), stack],
+                    ),
+                  ),
+                  const SizedBox(width: 56),
+                  const Expanded(child: PixelWorld()),
                 ],
               )
             : Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: [text, const SizedBox(height: 48), stack],
+                children: [
+                  text,
+                  const SizedBox(height: 32),
+                  const Center(child: PixelWorld()),
+                  const SizedBox(height: 56),
+                  stack,
+                ],
               ),
       ),
     );

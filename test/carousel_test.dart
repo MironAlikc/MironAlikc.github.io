@@ -25,7 +25,7 @@ void main() {
     tester.platformDispatcher.textScaleFactorTestValue = 0.75;
     addTearDown(tester.view.reset);
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-    await tester.pumpWidget(const MironStudioApp());
+    await tester.pumpWidget(const MirPixelApp());
     await tester.pump();
     expect(shown(0), findsOneWidget);
   }

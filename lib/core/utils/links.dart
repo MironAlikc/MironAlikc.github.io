@@ -1,7 +1,7 @@
 import 'package:url_launcher/url_launcher.dart';
 
 abstract final class Links {
-  static const email = 'mironyuk.apps@gmail.com';
+  static const email = 'mirpixel.studio@gmail.com';
   static const github = 'https://github.com/MironAlikc';
 
   /// Встав сюди 'https://t.me/нік' — кнопка Telegram з'явиться

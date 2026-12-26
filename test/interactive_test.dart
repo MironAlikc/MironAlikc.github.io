@@ -40,7 +40,7 @@ void main() {
       }
 
       // Вікно застосунку з каруселі.
-      await tap(find.text('Pocket Brain').first);
+      await tap(find.text('Slotly').first);
       expect(find.byIcon(Icons.close_rounded), findsOneWidget);
       await tap(find.byIcon(Icons.swipe_rounded));
       await tap(find.byIcon(Icons.close_rounded));

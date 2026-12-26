@@ -37,7 +37,7 @@ lib/
     sections/   nav_bar, hero, apps, demo, services, builder, about, contact, footer
     game/       brick_game (правила), brick_view (вікно гри)
     voxel/      voxel_shapes (фігури з кубиків), voxel_stage (3D-сцена), pixel_world (блок на сторінці)
-    widgets/    app_panel, phone_frame, app_icon, studio_logo, heading, web_link, responsive
+    widgets/    app_panel, phone_showcase, phone_carousel, phone_frame, app_icon, studio_logo, heading, web_link, responsive
 assets/
   icons/        іконки застосунків 256×256
   shots/        справжні скриншоти, ширина 560

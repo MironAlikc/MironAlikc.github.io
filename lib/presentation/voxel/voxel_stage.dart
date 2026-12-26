@@ -26,6 +26,7 @@ class _VoxelStageState extends State<VoxelStage> with SingleTickerProviderStateM
   ScrollPosition? _position;
   bool _still = false;
   bool _dragging = false;
+  bool _introduced = false;
 
   @override
   void didChangeDependencies() {
@@ -51,6 +52,8 @@ class _VoxelStageState extends State<VoxelStage> with SingleTickerProviderStateM
     final visible = top < MediaQuery.sizeOf(context).height && top + box.size.height > 0;
     if (visible && !_still && !_ticker.isActive) {
       _last = Duration.zero;
+      if (!_introduced) _scene.scatter();
+      _introduced = true;
       _ticker.start();
     } else if ((!visible || _still) && _ticker.isActive) {
       _ticker.stop();
@@ -119,7 +122,7 @@ class VoxelScene extends ChangeNotifier {
 
   /// Тривалість перетворення, секунди.
   static const _duration = 1.5;
-  static const _planetSpeed = 0.28;
+  static const _planetSpeed = 0.14;
 
   VoxelShape _shape;
 
@@ -138,7 +141,7 @@ class VoxelScene extends ChangeNotifier {
   double _speed = _planetSpeed;
 
   /// Починаємо з Європи, трохи повернутої праворуч.
-  double yaw = -0.75;
+  double yaw = -0.95;
   double pitch = 0.42;
   Offset? pointer;
 
@@ -166,6 +169,19 @@ class VoxelScene extends ChangeNotifier {
     now.setAll(0, _to);
     color.setAll(0, _toColor);
     _progress = 1;
+  }
+
+  /// Розкидає кубики, щоб фігура зібралася на очах.
+  void scatter() {
+    for (var i = 0; i < count; i++) {
+      for (var k = 0; k < 3; k++) {
+        _from[i * 4 + k] = _burst[i * 3 + k] * 2;
+      }
+      _from[i * 4 + 3] = 0;
+    }
+    _fromColor.setAll(0, _toColor);
+    now.setAll(0, _from);
+    _progress = 0;
   }
 
   void morphTo(VoxelShape shape, {bool instant = false}) {

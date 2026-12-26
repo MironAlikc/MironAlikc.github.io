@@ -5,14 +5,14 @@ library;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:miron_studio/app.dart';
-import 'package:miron_studio/data/studio_apps.dart';
 import 'package:miron_studio/presentation/widgets/phone_carousel.dart';
+import 'package:miron_studio/presentation/widgets/phone_showcase.dart';
 
-/// Карусель на першому екрані гортається кнопками та свайпом і йде по колу.
+/// Карусель застосунків гортається кнопками та свайпом і йде по колу.
 void main() {
   Finder shown(int index) => find.descendant(
     of: find.byType(PhoneCarousel),
-    matching: find.text(studioApps[index % studioApps.length].name),
+    matching: find.text(PhoneShowcase.apps[index % PhoneShowcase.apps.length].name),
   );
 
   Finder arrow(IconData icon) =>
@@ -28,6 +28,8 @@ void main() {
     await tester.pumpWidget(const MirPixelApp());
     await tester.pump();
     expect(shown(0), findsOneWidget);
+    Scrollable.ensureVisible(tester.element(find.byType(PhoneCarousel)), alignment: 0.5);
+    await tester.pump();
   }
 
   Future<void> settle(WidgetTester tester) async {

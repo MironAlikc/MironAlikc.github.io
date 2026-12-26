@@ -9,7 +9,10 @@ import 'voxel_stage.dart';
 
 /// Світ із пікселів: планета, логотип і телефон з одних і тих самих кубиків.
 class PixelWorld extends StatefulWidget {
-  const PixelWorld({super.key});
+  const PixelWorld({super.key, required this.maxSize});
+
+  /// Найбільша сторона сцени.
+  final double maxSize;
 
   @override
   State<PixelWorld> createState() => _PixelWorldState();
@@ -26,7 +29,7 @@ class _PixelWorldState extends State<PixelWorld> {
     return Column(
       children: [
         ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 600),
+          constraints: BoxConstraints(maxWidth: widget.maxSize),
           child: AspectRatio(
             aspectRatio: 1,
             child: Semantics(

@@ -8,9 +8,10 @@ import '../../data/studio_apps.dart';
 import '../widgets/app_panel.dart';
 import '../widgets/heading.dart';
 import '../widgets/motion.dart';
+import '../widgets/phone_showcase.dart';
 import '../widgets/responsive.dart';
 
-/// Вітрина: три великі панелі, далі ігри парою і запрошення до тестування.
+/// Вітрина: карусель телефонів, три великі панелі, далі ігри парою і запрошення до тестування.
 class AppsSection extends StatelessWidget {
   const AppsSection({super.key});
 
@@ -21,6 +22,15 @@ class AppsSection extends StatelessWidget {
     final s = context.s;
     final small = studioApps.skip(_large).toList();
     const gap = SizedBox(height: 24, width: 24);
+    final intro = Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SectionTitle(s.appsTitle),
+        const SizedBox(height: 16),
+        Text(s.appsText, style: AppTheme.body(size: 18)),
+      ],
+    );
 
     return ColoredBox(
       color: AppColors.bgDeep,
@@ -30,10 +40,23 @@ class AppsSection extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              SectionTitle(s.appsTitle),
-              const SizedBox(height: 16),
-              Text(s.appsText, style: AppTheme.body(size: 18)),
-              const SizedBox(height: 40),
+              if (context.isDesktop)
+                SizedBox(
+                  height: 640,
+                  child: Row(
+                    children: [
+                      Expanded(child: intro),
+                      const SizedBox(width: 32),
+                      const Expanded(child: PhoneShowcase()),
+                    ],
+                  ),
+                )
+              else ...[
+                intro,
+                const SizedBox(height: 24),
+                SizedBox(height: context.isMobile ? 400 : 520, child: const PhoneShowcase()),
+              ],
+              gap,
               for (final (i, app) in studioApps.take(_large).indexed) ...[
                 Reveal(
                   child: AppPanel(app: app, reversed: i.isOdd),

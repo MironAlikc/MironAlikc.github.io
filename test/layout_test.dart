@@ -4,8 +4,8 @@ library;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:miron_studio/app.dart';
-import 'package:miron_studio/core/l10n/app_lang.dart';
+import 'package:mirpixel/app.dart';
+import 'package:mirpixel/core/l10n/app_lang.dart';
 
 /// Сторінка не має «overflowed by N pixels» на жодній ширині та мові.
 void main() {

@@ -4,9 +4,9 @@ library;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:miron_studio/app.dart';
-import 'package:miron_studio/presentation/widgets/phone_carousel.dart';
-import 'package:miron_studio/presentation/widgets/phone_showcase.dart';
+import 'package:mirpixel/app.dart';
+import 'package:mirpixel/presentation/widgets/phone_carousel.dart';
+import 'package:mirpixel/presentation/widgets/phone_showcase.dart';
 
 /// Карусель застосунків гортається кнопками та свайпом і йде по колу.
 void main() {

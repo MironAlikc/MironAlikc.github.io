@@ -1,7 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:miron_studio/presentation/game/brick_game.dart';
+import 'package:mirpixel/presentation/game/brick_game.dart';
 
 int bricks(BrickGame game) {
   var count = 0;

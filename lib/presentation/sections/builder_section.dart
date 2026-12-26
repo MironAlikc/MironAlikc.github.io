@@ -6,6 +6,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/copy_text.dart';
 import '../../core/utils/links.dart';
+import '../widgets/choice_button.dart';
 import '../widgets/heading.dart';
 import '../widgets/phone_frame.dart';
 import '../widgets/responsive.dart';
@@ -95,7 +96,7 @@ class _BuilderSectionState extends State<BuilderSection> {
 
     final choices = [
       for (final f in _Feature.values)
-        _Choice(
+        ChoiceButton(
           label: f.label.of(lang),
           icon: f.icon,
           selected: _features.contains(f),
@@ -114,7 +115,7 @@ class _BuilderSectionState extends State<BuilderSection> {
           title: X.builderPlatforms.of(lang),
           children: [
             for (final p in _Platform.values)
-              _Choice(
+              ChoiceButton(
                 label: p.label,
                 selected: _platforms.contains(p),
                 onTap: () => _togglePlatform(p),
@@ -124,12 +125,12 @@ class _BuilderSectionState extends State<BuilderSection> {
         _Group(
           title: X.builderDesign.of(lang),
           children: [
-            _Choice(
+            ChoiceButton(
               label: X.builderDesignNeeded.of(lang),
               selected: _needsDesign,
               onTap: () => setState(() => _needsDesign = true),
             ),
-            _Choice(
+            ChoiceButton(
               label: X.builderDesignReady.of(lang),
               selected: !_needsDesign,
               onTap: () => setState(() => _needsDesign = false),
@@ -222,39 +223,6 @@ class _Group extends StatelessWidget {
           const SizedBox(height: 12),
           Wrap(spacing: 10, runSpacing: 10, children: children),
         ],
-      ),
-    );
-  }
-}
-
-/// Кнопка-перемикач конструктора.
-class _Choice extends StatelessWidget {
-  const _Choice({required this.label, required this.selected, required this.onTap, this.icon});
-
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
-  final IconData? icon;
-
-  @override
-  Widget build(BuildContext context) {
-    final ink = selected ? AppColors.onTiffany : AppColors.text;
-    return Semantics(
-      toggled: selected,
-      child: FilledButton(
-        style: FilledButton.styleFrom(
-          backgroundColor: selected ? AppColors.tiffany : AppColors.panel,
-          foregroundColor: ink,
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
-        ),
-        onPressed: onTap,
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (icon != null) ...[Icon(icon, size: 20, color: ink), const SizedBox(width: 10)],
-            Flexible(child: Text(label)),
-          ],
-        ),
       ),
     );
   }

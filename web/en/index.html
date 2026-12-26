@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Англійська адреса того самого сайту: описи для пошуку й прев'ю посилань.
+       Flutter цей файл не змінює, base href для підпапки підставляє deploy.yml. -->
+  <base href="/">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B1F1E">
+
+  <title>MirPixel: mobile apps built with Flutter</title>
+  <meta name="description" content="MirPixel is a mobile app studio from Ukraine. Our own apps Pocket Brain, Slotly, Lumina, Mint Brain and Cyber Brick, plus custom development for Android and iOS.">
+  <link rel="canonical" href="https://mironalikc.github.io/en/">
+  <link rel="alternate" hreflang="uk" href="https://mironalikc.github.io/">
+  <link rel="alternate" hreflang="en" href="https://mironalikc.github.io/en/">
+  <link rel="alternate" hreflang="x-default" href="https://mironalikc.github.io/">
+
+  <!-- Прев'ю для посилань у Telegram, Viber, соцмережах: лише повні адреси -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MirPixel">
+  <meta property="og:url" content="https://mironalikc.github.io/en/">
+  <meta property="og:title" content="MirPixel: mobile apps built with Flutter">
+  <meta property="og:description" content="Our own apps and custom development, from idea to Google Play and the App Store.">
+  <meta property="og:image" content="https://mironalikc.github.io/og-en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="uk_UA">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="favicon.png" sizes="32x32">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="icons/Icon-maskable-192.png">
+  <link rel="manifest" href="manifest.json">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "MirPixel",
+    "url": "https://mironalikc.github.io/en/",
+    "image": "https://mironalikc.github.io/og-en.jpg",
+    "email": "mirpixel.studio@gmail.com",
+    "description": "Mobile app development with Flutter for Android and iOS.",
+    "address": { "@type": "PostalAddress", "addressCountry": "UA" },
+    "sameAs": ["https://github.com/MironAlikc"]
+  }
+  </script>
+
+  <style>
+    html, body { margin: 0; height: 100%; background: #0B1F1E; }
+    /* Заставка з текстом, поки вантажиться Flutter */
+    #loader {
+      position: fixed; inset: 0; display: flex; flex-direction: column; justify-content: center;
+      gap: 20px; padding: 24px; max-width: 640px; margin: 0 auto;
+      color: #F0FAF9; font: 18px/1.55 system-ui, sans-serif;
+    }
+    #loader h1 { margin: 0; font-size: clamp(26px, 6vw, 40px); line-height: 1.15; }
+    #loader p { margin: 0; color: #A5C2C0; }
+    #loader a { color: #5FE3DE; }
+    #loader i { height: 4px; border-radius: 2px; background: #1D423F; overflow: hidden; }
+    #loader i::after {
+      content: ""; display: block; width: 35%; height: 100%; border-radius: 2px;
+      background: #0ABAB5; animation: run 1.3s ease-in-out infinite;
+    }
+    @keyframes run { from { transform: translateX(-100%); } to { transform: translateX(290%); } }
+    @media (prefers-reduced-motion: reduce) { #loader i::after { animation: none; } }
+  </style>
+</head>
+<body>
+  <div id="loader">
+    <img src="favicon.svg" width="56" height="56" alt="">
+    <h1>MirPixel</h1>
+    <p>Mobile apps built with Flutter.</p>
+    <i aria-hidden="true"></i>
+    <p id="loader-help" role="status" hidden>
+      This is taking too long. Reload the page or write to us:
+      <a href="mailto:mirpixel.studio@gmail.com">mirpixel.studio@gmail.com</a>
+    </p>
+    <!-- Повна текстова версія для браузерів без JavaScript -->
+    <noscript>
+      <style>#loader { position: static; } #loader i { display: none; }</style>
+      <p>A mobile app studio from Ukraine. Our own apps and custom development.</p>
+      <ul>
+        <li>Pocket Brain: planner and notes. <a href="pocket-brain/privacy.html#en">Privacy policy</a></li>
+        <li>Slotly: bookings and clients for beauty professionals. <a href="slotly/privacy.html#en">Privacy policy</a></li>
+        <li>Lumina: budget and spending. <a href="https://mironalikc.github.io/lumina-legal/privacy.html">Privacy policy</a></li>
+        <li>Mint Brain: sudoku. <a href="mint-brain/privacy.html#en">Privacy policy</a></li>
+        <li>Cyber Brick: retro arcade. <a href="cyber-brick/privacy.html#en">Privacy policy</a></li>
+      </ul>
+      <p>Email: <a href="mailto:mirpixel.studio@gmail.com">mirpixel.studio@gmail.com</a></p>
+    </noscript>
+  </div>
+
+  <script>
+    // Якщо сайт не завантажився, показуємо пошту замість вічної заставки.
+    var slow = setTimeout(showHelp, 20000);
+    function showHelp() {
+      var h = document.getElementById('loader-help');
+      if (h) h.hidden = false;
+    }
+    // Ховаємо заставку після першого кадру Flutter.
+    window.addEventListener('flutter-first-frame', function () {
+      clearTimeout(slow);
+      var l = document.getElementById('loader');
+      if (l) l.remove();
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async onerror="showHelp()"></script>
+</body>
+</html>

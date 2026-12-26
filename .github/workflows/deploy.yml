@@ -15,6 +15,23 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Паралельно зі збіркою; без зелених тестів сайт не публікується.
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          # Та сама версія, на якій сайт перевірено локально.
+          flutter-version: 3.50.2
+          cache: true
+
+      - run: flutter pub get
+
+      - run: flutter test --platform chrome
+
   build:
     runs-on: ubuntu-latest
     steps:
@@ -41,14 +58,16 @@ jobs:
             BASE="/$REPO/"
           fi
           echo "base-href: $BASE"
-          flutter build web --release --base-href "$BASE"
+          # Движок віддаємо зі свого сайту, а не з серверів Google.
+          flutter build web --release --no-web-resources-cdn --base-href "$BASE"
+          sed -i "s|<base href=\"/\">|<base href=\"$BASE\">|" build/web/en/index.html
 
       - uses: actions/upload-pages-artifact@v3
         with:
           path: build/web
 
   deploy:
-    needs: build
+    needs: [build, test]
     runs-on: ubuntu-latest
     environment:
       name: github-pages

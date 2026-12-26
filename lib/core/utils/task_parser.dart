@@ -40,20 +40,26 @@ abstract final class TaskParser {
     for (final day in const [
       'понеділок|monday',
       'вівторок|tuesday',
-      'середу|wednesday',
+      'серед[ау]|wednesday',
       'четвер|thursday',
-      'п[\'’ʼ]ятницю|friday',
-      'суботу|saturday',
-      'неділю|sunday',
+      'п[\'’ʼ]?ятниц[яю]|friday',
+      'субот[ау]|saturday',
+      'неділ[яю]|sunday',
     ])
       _word('(?:(?:у|в|on)\\s+)?(?:$day)'),
   ];
 
-  static const _part = r'(?:\s*(am|pm|ранку|дня|вечора))?';
+  static const _names = 'am|pm|ночі|ранку|дня|вечора';
+  static const _hours = r'\s*годин[аиіу]';
+  static const _part = '(?:\\s*($_names))?';
   static final _times = [
     _word('(?:(?:о|об|в|у|at)\\s+)?(\\d{1,2}):(\\d{2})$_part'),
-    _word('(?:о|об|в|у|at)\\s+(\\d{1,2})()$_part'),
-    _word(r'(\d{1,2})()\s*(am|pm|ранку|дня|вечора)'),
+    _word('(?:о|об|в|у|at)\\s+(\\d{1,2})()$_hours$_part'),
+    _word('(?:(?:о|об|в|у|at)\\s+)?(\\d{1,2})()(?:$_hours)?\\s*($_names)'),
+    // Після «15:» година вже розібрана вище: «15:75» — це не час.
+    _word('(?:о|об|at)\\s+(\\d{1,2})()()(?!:\\d)'),
+    // «У 2 кафе» — не час, а «в 5 завтра» — час.
+    _word('(?:в|у)\\s+(\\d{1,2})()()(?!:\\d)(?!\\s+(?!завтра|післязавтра|сьогодні|[ву]\\s)\\p{L})'),
   ];
 
   static ParsedTask parse(String text, DateTime now) {
@@ -87,7 +93,7 @@ abstract final class TaskParser {
       var h = int.parse(match[1]!);
       final m = int.tryParse(match[2]!) ?? 0;
       if (const {'pm', 'дня', 'вечора'}.contains(part) && h < 12) h += 12;
-      if (const {'am', 'ранку'}.contains(part) && h == 12) h = 0;
+      if (const {'am', 'ранку', 'ночі'}.contains(part) && h == 12) h = 0;
       if (h > 23 || m > 59) continue;
       (hour, minute) = (h, m);
       ranges.add((match.start, match.end));

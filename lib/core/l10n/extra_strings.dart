@@ -33,10 +33,18 @@ abstract final class X {
   static const demoNo = LText(uk: 'Ні', en: 'No');
 
   // Світ із пікселів
-  static const worldLabel = LText(
-    uk: 'Об’ємна планета, складена з кубиків-пікселів',
-    en: 'A 3D planet made of pixel cubes',
-  );
+  /// Описи фігур для скрінрідера, у порядку `VoxelShape`.
+  static const worldLabels = [
+    LText(
+      uk: 'Об’ємна планета, складена з кубиків-пікселів',
+      en: 'A 3D planet made of pixel cubes',
+    ),
+    LText(
+      uk: 'Об’ємний логотип MirPixel із кубиків-пікселів',
+      en: 'The MirPixel logo in 3D, made of pixel cubes',
+    ),
+    LText(uk: 'Об’ємний телефон із кубиків-пікселів', en: 'A 3D phone made of pixel cubes'),
+  ];
   static const worldShapes = [
     LText(uk: 'Планета', en: 'Planet'),
     LText(uk: 'Логотип', en: 'Logo'),

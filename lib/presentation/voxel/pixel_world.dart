@@ -2,8 +2,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/l10n/app_lang.dart';
 import '../../core/l10n/extra_strings.dart';
-import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
+import '../widgets/choice_button.dart';
 import 'voxel_shapes.dart';
 import 'voxel_stage.dart';
 
@@ -34,7 +34,7 @@ class _PixelWorldState extends State<PixelWorld> {
             aspectRatio: 1,
             child: Semantics(
               image: true,
-              label: X.worldLabel.of(lang),
+              label: X.worldLabels[_shape.index].of(lang),
               child: VoxelStage(
                 shape: _shape,
                 onTap: () => _show(VoxelShape.values[(_shape.index + 1) % 3]),
@@ -49,17 +49,10 @@ class _PixelWorldState extends State<PixelWorld> {
           runSpacing: 8,
           children: [
             for (final (i, shape) in VoxelShape.values.indexed)
-              Semantics(
-                toggled: shape == _shape,
-                child: FilledButton(
-                  style: FilledButton.styleFrom(
-                    backgroundColor: shape == _shape ? AppColors.tiffany : AppColors.panel,
-                    foregroundColor: shape == _shape ? AppColors.onTiffany : AppColors.text,
-                    padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
-                  ),
-                  onPressed: () => _show(shape),
-                  child: Text(X.worldShapes[i].of(lang)),
-                ),
+              ChoiceButton(
+                label: X.worldShapes[i].of(lang),
+                selected: shape == _shape,
+                onTap: () => _show(shape),
               ),
           ],
         ),

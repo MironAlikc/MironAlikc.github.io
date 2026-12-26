@@ -131,8 +131,9 @@ class _PhoneCarouselState extends State<PhoneCarousel> with SingleTickerProvider
         excluding: distance > 0.5,
         child: GestureDetector(
           excludeFromSemantics: true,
-          onTap: () =>
-              distance > 0.5 ? _goTo(_target + offset.round()) : showAppDetails(context, app),
+          onTap: () => distance > 0.5
+              ? _goTo((_position.value + offset).round())
+              : showAppDetails(context, app),
           child: phone,
         ),
       ),

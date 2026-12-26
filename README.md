@@ -14,7 +14,10 @@ flutter run -d chrome
 
 Усі перевірки (верстка, карусель, вікна, гра): `flutter test --platform chrome`.
 
-Англійська версія за посиланням: https://mironalikc.github.io/?lang=en
+Збірка як на сайті: `flutter build web --release --no-web-resources-cdn --base-href /`.
+
+Англійська версія для клієнтів, Google і соцмереж: https://mironalikc.github.io/en/
+(опис і прев'ю в `web/en/index.html`; зміни в `web/index.html` повторюй і там).
 
 ## Telegram у контактах
 
@@ -28,7 +31,7 @@ lib/
     l10n/       app_lang.dart (UA/EN перемикач), strings.dart (тексти сайту),
                 extra_strings.dart (вікно застосунку, демо, гра, конструктор, питання)
     theme/      app_colors.dart, app_theme.dart
-    utils/      links.dart (пошта, GitHub, Telegram), page_lang.dart (lang сторінки, ?lang=en),
+    utils/      links.dart (пошта, GitHub, Telegram), page_lang.dart (lang сторінки, /en/, ?lang=en),
                 task_parser.dart (розбір дати й часу для демо)
   data/
     studio_apps.dart   ← список застосунків: додати новий = один запис
@@ -43,7 +46,8 @@ assets/
   shots/        справжні скриншоти, ширина 560
 web/
   index.html    заставка, SEO, Open Graph
-  og.jpg        прев'ю посилання 1200×630
+  en/index.html те саме англійською
+  og.jpg, og-en.jpg  прев'ю посилань 1200×630
   robots.txt, sitemap.xml
   pocket-brain/privacy.html, slotly/…, mint-brain/…, cyber-brick/…
   legal/legal.css
@@ -71,7 +75,7 @@ web/
 
 1. Створи **публічний** репозиторій (напр. `mirpixel`) і запуш проєкт у гілку `main`.
 2. **Settings → Pages → Source: GitHub Actions.**
-3. Кожен push у `main` автоматично збирає й публікує сайт (`.github/workflows/deploy.yml`).
+3. Кожен push у `main` автоматично запускає тести, збирає й публікує сайт (`.github/workflows/deploy.yml`).
 
 Якщо назвати репозиторій `mironalikc.github.io`, сайт буде в корені:
 `https://mironalikc.github.io/`.
@@ -81,7 +85,7 @@ web/
 1. Створи файл `web/CNAME` з одним рядком: `mirpixel.com`.
 2. У DNS домену додай записи для GitHub Pages, у Settings → Pages вкажи домен.
 3. Workflow сам побачить `CNAME` і збере сайт з `--base-href /`.
-4. В `index.html`, `robots.txt` і `sitemap.xml` заміни `https://mironalikc.github.io/` на новий домен.
+4. В `index.html`, `en/index.html`, `robots.txt` і `sitemap.xml` заміни `https://mironalikc.github.io/` на новий домен.
 
 ## Коли застосунок виходить у продакшен
 

@@ -3,8 +3,8 @@
 library;
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:miron_studio/presentation/voxel/voxel_shapes.dart';
-import 'package:miron_studio/presentation/voxel/voxel_stage.dart';
+import 'package:mirpixel/presentation/voxel/voxel_shapes.dart';
+import 'package:mirpixel/presentation/voxel/voxel_stage.dart';
 
 void main() {
   test('суходіл і океан на своїх місцях', () {

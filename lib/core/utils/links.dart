@@ -1,4 +1,5 @@
 import 'package:url_launcher/url_launcher.dart';
+import 'package:web/web.dart' as web;
 
 abstract final class Links {
   static const email = 'mirpixel.studio@gmail.com';
@@ -14,7 +15,7 @@ abstract final class Links {
 
   /// Повна адреса сторінки з папки web/ (напр. `pocket-brain/privacy.html`)
   /// відносно base-href — працює і на `user.github.io/repo/`, і на своєму домені.
-  static Uri page(String path) => Uri.base.resolve(path);
+  static Uri page(String path) => Uri.parse(web.document.baseURI).resolve(path);
 
   static Future<void> mail({String? subject, String? body}) => launchUrl(
     Uri(

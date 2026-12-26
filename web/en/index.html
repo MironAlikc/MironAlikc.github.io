@@ -52,14 +52,19 @@
     html, body { margin: 0; height: 100%; background: #0B1F1E; }
     /* Заставка з текстом, поки вантажиться Flutter */
     #loader {
-      position: fixed; inset: 0; display: flex; flex-direction: column; justify-content: center;
-      gap: 20px; padding: 24px; max-width: 640px; margin: 0 auto;
+      position: fixed; inset: 0; z-index: 1; overflow: auto;
       color: #F0FAF9; font: 18px/1.55 system-ui, sans-serif;
     }
+    #loader main { max-width: 640px; margin: 0 auto; padding: 48px 24px; }
+    #loader h2 { margin: 40px 0 0; font-size: 24px; line-height: 1.25; }
+    #loader ul { margin-bottom: 0; padding-left: 22px; color: #A5C2C0; }
+    #loader li + li { margin-top: 8px; }
+    #loader b { color: #F0FAF9; }
     #loader h1 { margin: 0; font-size: clamp(26px, 6vw, 40px); line-height: 1.15; }
     #loader p { margin: 0; color: #A5C2C0; }
+    #loader main > * + *:not(h2) { margin-top: 20px; }
     #loader a { color: #5FE3DE; }
-    #loader i { height: 4px; border-radius: 2px; background: #1D423F; overflow: hidden; }
+    #loader i { display: block; height: 4px; border-radius: 2px; background: #1D423F; overflow: hidden; }
     #loader i::after {
       content: ""; display: block; width: 35%; height: 100%; border-radius: 2px;
       background: #0ABAB5; animation: run 1.3s ease-in-out infinite;
@@ -69,29 +74,53 @@
   </style>
 </head>
 <body>
-  <div id="loader">
+  <!-- Текст сайту в HTML: його бачать пошук, браузери без JavaScript і всі, поки
+       вантажиться Flutter. Тексти ті самі, що в lib/core/l10n/strings.dart. -->
+  <div id="loader"><main>
     <img src="favicon.svg" width="56" height="56" alt="">
-    <h1>MirPixel</h1>
-    <p>Mobile apps built with Flutter.</p>
+    <h1>MirPixel: mobile apps built with Flutter</h1>
     <i aria-hidden="true"></i>
+    <noscript><style>#loader i { display: none; }</style></noscript>
     <p id="loader-help" role="status" hidden>
       This is taking too long. Reload the page or write to us:
       <a href="mailto:mirpixel.studio@gmail.com">mirpixel.studio@gmail.com</a>
     </p>
-    <!-- Повна текстова версія для браузерів без JavaScript -->
-    <noscript>
-      <style>#loader { position: static; } #loader i { display: none; }</style>
-      <p>A mobile app studio from Ukraine. Our own apps and custom development.</p>
-      <ul>
-        <li>Pocket Brain: planner and notes. <a href="pocket-brain/privacy.html#en">Privacy policy</a></li>
-        <li>Slotly: bookings and clients for beauty professionals. <a href="slotly/privacy.html#en">Privacy policy</a></li>
-        <li>Lumina: budget and spending. <a href="https://mironalikc.github.io/lumina-legal/privacy.html">Privacy policy</a></li>
-        <li>Mint Brain: sudoku. <a href="mint-brain/privacy.html#en">Privacy policy</a></li>
-        <li>Cyber Brick: retro arcade. <a href="cyber-brick/privacy.html#en">Privacy policy</a></li>
-      </ul>
-      <p>Email: <a href="mailto:mirpixel.studio@gmail.com">mirpixel.studio@gmail.com</a></p>
-    </noscript>
-  </div>
+    <p>We are MirPixel, a mobile app studio from Ukraine. We build our own products and will take the same care with yours, from idea to Google Play and the App Store.</p>
+
+    <h2>What we can do for you</h2>
+    <ul>
+      <li><b>A complete app.</b> Android and iOS from one Flutter codebase. One budget instead of two teams.</li>
+      <li><b>Interface design.</b> Clear screens for phones and tablets, in light and dark themes.</li>
+      <li><b>Store release.</b> Store listing, screenshots, privacy policy, testing and launch.</li>
+      <li><b>Growth after launch.</b> Updates, new features, subscriptions and ads.</li>
+    </ul>
+
+    <h2>Our apps</h2>
+    <p>Five products of our own. We planned, designed and coded each one ourselves.</p>
+    <ul>
+      <li><b>Pocket Brain</b>: a planner that understands “doctor tomorrow at 3 pm”. <a href="pocket-brain/privacy.html#en">Privacy policy</a></li>
+      <li><b>Slotly</b>: bookings, clients and income for beauty professionals on one phone. <a href="slotly/privacy.html#en">Privacy policy</a></li>
+      <li><b>Lumina</b>: personal finance. Shows how much you can spend today. <a href="https://mironalikc.github.io/lumina-legal/privacy.html">Privacy policy</a></li>
+      <li><b>Mint Brain</b>: calm sudoku with a daily puzzle. <a href="mint-brain/privacy.html#en">Privacy policy</a></li>
+      <li><b>Cyber Brick</b>: retro arcade. Bricks on an LCD screen, like back in the day. <a href="cyber-brick/privacy.html#en">Privacy policy</a></li>
+    </ul>
+
+    <h2>How we will work</h2>
+    <ul>
+      <li><b>Talk.</b> You describe the idea, we ask questions and suggest a solution.</li>
+      <li><b>Design.</b> We draw the screens, so you see the app before development starts.</li>
+      <li><b>Development.</b> We build working versions you can install on your phone and try.</li>
+      <li><b>Release.</b> We prepare the store listing, pass the review and publish.</li>
+    </ul>
+
+    <h2>Idea, design and code in one studio</h2>
+    <p>MirPixel builds mobile apps with Flutter. We plan, design and code in-house, so the design and the code stay in step.</p>
+
+    <h2>Have an app idea?</h2>
+    <p>Tell us what it should do and who it's for. We'll reply and suggest where to start.</p>
+    <p><a href="mailto:mirpixel.studio@gmail.com">mirpixel.studio@gmail.com</a></p>
+    <p><a href="./" hreflang="uk" lang="uk">Українська версія</a></p>
+  </main></div>
 
   <script>
     // Якщо сайт не завантажився, показуємо пошту замість вічної заставки.

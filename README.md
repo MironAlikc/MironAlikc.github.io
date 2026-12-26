@@ -19,6 +19,9 @@ flutter run -d chrome
 Англійська версія для клієнтів, Google і соцмереж: https://mironalikc.github.io/en/
 (опис і прев'ю в `web/en/index.html`; зміни в `web/index.html` повторюй і там).
 
+Текст сайту для пошуку й повільного інтернету лежить прямо в цих двох файлах (блок `#loader`).
+Змінюєш послуги чи описи в `strings.dart` або `studio_apps.dart` — онови і його.
+
 ## Telegram у контактах
 
 У `lib/core/utils/links.dart` вкажи `telegram = 'https://t.me/нік'` — кнопка з'явиться сама.

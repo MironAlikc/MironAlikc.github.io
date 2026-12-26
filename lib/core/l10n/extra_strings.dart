@@ -4,6 +4,7 @@ import 'app_lang.dart';
 abstract final class X {
   static const close = LText(uk: 'Закрити', en: 'Close');
   static const details = LText(uk: 'Детальніше: {app}', en: 'More about {app}');
+  static const caseLink = LText(uk: 'Як ми його створили', en: 'How we built it');
   static const nextScreen = LText(uk: 'Наступний екран', en: 'Next screen');
   static const screenOf = LText(uk: 'Екран {n} з {total}', en: 'Screen {n} of {total}');
 

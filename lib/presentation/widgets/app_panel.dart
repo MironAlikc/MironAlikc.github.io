@@ -134,7 +134,11 @@ class AppInfo extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     '${app.category.of(lang)}. '
-                    '${app.published ? s.statusPublished : s.statusTesting}',
+                    '${switch (app.status) {
+                      AppStatus.preparing => s.statusPreparing,
+                      AppStatus.testing => s.statusTesting,
+                      AppStatus.published => s.statusPublished,
+                    }}',
                     style: AppTheme.body(
                       size: 15,
                       weight: FontWeight.w500,
@@ -192,6 +196,8 @@ class AppInfo extends StatelessWidget {
                 onPressed: () => showBrickGame(context),
                 child: Text(X.play.of(lang)),
               ),
+            if (app.caseUrl case final url?)
+              WebLink(uri: Links.page(url.of(lang)), label: X.caseLink.of(lang), color: ink),
             WebLink(uri: Links.page(app.privacyUrl), label: s.btnPrivacy, color: ink),
           ],
         ),

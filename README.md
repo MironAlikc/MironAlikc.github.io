@@ -53,6 +53,7 @@ web/
   og.jpg, og-en.jpg  прев'ю посилань 1200×630
   robots.txt, sitemap.xml
   pocket-brain/privacy.html, slotly/…, mint-brain/…, cyber-brick/…
+  slotly/index.html, en/slotly/index.html  кейс Slotly (стилі в legal/case.css)
   legal/legal.css
 ```
 

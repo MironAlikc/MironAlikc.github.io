@@ -26,6 +26,7 @@ class S {
     required this.heroCtaApps,
     required this.appsTitle,
     required this.appsText,
+    required this.statusPreparing,
     required this.statusTesting,
     required this.statusPublished,
     required this.btnGooglePlay,
@@ -70,6 +71,7 @@ class S {
   final String heroCtaApps;
   final String appsTitle;
   final String appsText;
+  final String statusPreparing;
   final String statusTesting;
   final String statusPublished;
   final String btnGooglePlay;
@@ -125,6 +127,7 @@ class S {
     heroCtaApps: 'Подивитися застосунки',
     appsTitle: 'Наші застосунки',
     appsText: 'П’ять власних продуктів. Кожен ми спроєктували, намалювали й запрограмували самі.',
+    statusPreparing: 'Готується до тестування',
     statusTesting: 'Закрите тестування',
     statusPublished: 'У Google Play',
     btnGooglePlay: 'Відкрити в Google Play',
@@ -135,7 +138,7 @@ class S {
     appNext: 'Наступний застосунок',
     testersTitle: 'Спробуйте раніше за всіх',
     testersText:
-        'Застосунки зараз на закритому тестуванні в Google Play. Напишіть нам, '
+        'Застосунки проходять закрите тестування в Google Play або готуються до нього. Напишіть нам, '
         'і ми додамо вашу пошту до списку тестувальників.',
     testersCta: 'Стати тестувальником',
     servicesTitle: 'Що ми зробимо для вас',
@@ -203,6 +206,7 @@ class S {
     heroCtaApps: 'See the apps',
     appsTitle: 'Our apps',
     appsText: 'Five products of our own. We planned, designed and coded each one ourselves.',
+    statusPreparing: 'Getting ready for testing',
     statusTesting: 'Closed testing',
     statusPublished: 'On Google Play',
     btnGooglePlay: 'Open in Google Play',
@@ -213,7 +217,7 @@ class S {
     appNext: 'Next app',
     testersTitle: 'Try them before everyone else',
     testersText:
-        'The apps are in closed testing on Google Play. Write to us '
+        'The apps are in closed testing on Google Play or getting ready for it. Write to us '
         "and we'll add your email to the tester list.",
     testersCta: 'Become a tester',
     servicesTitle: 'What we can do for you',

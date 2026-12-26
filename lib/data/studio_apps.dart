@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/l10n/app_lang.dart';
 
-enum AppStatus { testing, published }
+enum AppStatus { preparing, testing, published }
 
 class StudioApp {
   const StudioApp({
@@ -17,6 +17,7 @@ class StudioApp {
     required this.features,
     required this.shots,
     required this.privacyUrl,
+    this.caseUrl,
     this.status = AppStatus.testing,
     this.playable = false,
   });
@@ -42,6 +43,9 @@ class StudioApp {
 
   /// Відносний шлях (сторінка з web/) або повний https-URL.
   final String privacyUrl;
+
+  /// Сторінка кейсу з web/; null — кейсу ще немає.
+  final LText? caseUrl;
   final AppStatus status;
 
   /// Є міні-версія гри просто на сайті.
@@ -107,6 +111,7 @@ final studioApps = <StudioApp>[
     ],
     shots: [_same('assets/shots/slotly_1.jpg'), _same('assets/shots/slotly_2.jpg')],
     privacyUrl: 'slotly/privacy.html',
+    caseUrl: const LText(uk: 'slotly/', en: 'en/slotly/'),
   ),
   StudioApp(
     name: 'Lumina',
@@ -122,12 +127,14 @@ final studioApps = <StudioApp>[
     ),
     features: const [
       LText(uk: 'Денний ліміт рахується сам', en: 'The daily limit works itself out'),
-      LText(uk: 'Виписка з Monobank за бажанням', en: 'Optional Monobank statement import'),
+      LText(uk: 'Бюджети за категоріями та цілі', en: 'Category budgets and savings goals'),
       LText(uk: 'Сканування чеків на пристрої', en: 'On-device receipt scanning'),
     ],
     shots: [_same('assets/shots/lumina_today.jpg'), _same('assets/shots/lumina_categories.jpg')],
     // Політика вже опублікована в окремому репозиторії lumina-legal.
     privacyUrl: 'https://mironalikc.github.io/lumina-legal/privacy.html',
+    // Коли почнеться закритий тест, прибери цей рядок.
+    status: AppStatus.preparing,
   ),
   StudioApp(
     name: 'Mint Brain',

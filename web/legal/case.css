@@ -1,0 +1,41 @@
+/* Сторінки кейсів. Шрифти ті самі, що й на сайті: беремо їх зі збірки Flutter. */
+@font-face{font-family:Unbounded;font-weight:600;font-display:swap;src:url(../assets/assets/fonts/Unbounded-600.ttf)}
+@font-face{font-family:Manrope;font-weight:400;font-display:swap;src:url(../assets/assets/fonts/Manrope-400.ttf)}
+@font-face{font-family:Manrope;font-weight:700;font-display:swap;src:url(../assets/assets/fonts/Manrope-700.ttf)}
+*{box-sizing:border-box}
+body{margin:0;background:#0B1F1E;color:#A5C2C0;font:18px/1.6 Manrope,system-ui,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+a{color:#5FE3DE}
+a:focus-visible{outline:3px solid #F0FAF9;outline-offset:3px}
+h1,h2{font-family:Unbounded,system-ui,sans-serif;font-weight:600;color:#F0FAF9;margin:0;text-wrap:balance}
+h2{font-size:clamp(24px,3.4vw,34px);line-height:1.2}
+h3{margin:0 0 6px;color:#F0FAF9;font-size:20px;line-height:1.35}
+p{margin:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;height:80px}
+.brand{display:flex;align-items:center;gap:12px;color:#F0FAF9;font-weight:700;text-decoration:none}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;overflow:hidden;border-radius:28px;
+  background:var(--field);color:var(--ink);padding:56px 56px 0}
+.hero h1{color:inherit;font-size:clamp(28px,3.7vw,46px);line-height:1.15;margin:24px 0 20px;overflow-wrap:break-word}
+.hero .text{padding-bottom:56px}
+.app{display:flex;align-items:center;gap:16px;font-weight:700;line-height:1.35}
+.app img{border-radius:14px}
+.app span{display:block;font-weight:400}
+.phones{display:flex;gap:16px;justify-content:center;align-items:flex-start;height:480px}
+.phones img{width:46%;max-width:240px;height:auto;border:7px solid var(--ink);border-radius:34px}
+.phones img+img{margin-top:64px}
+section{padding-top:88px}
+section>p{max-width:680px;margin-top:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:36px 56px;margin-top:36px}
+.cta{margin:96px 0 56px;padding:56px;border-radius:28px;background:#0ABAB5;color:#06211F}
+.cta h2{color:inherit}
+.btn{display:inline-block;margin-top:28px;padding:16px 24px;border-radius:14px;background:#06211F;color:#F0FAF9;
+  font-weight:700;text-decoration:none}
+footer{display:flex;flex-wrap:wrap;gap:8px 24px;padding-bottom:48px;font-size:16px}
+@media(max-width:800px){
+  .hero{grid-template-columns:1fr;padding:28px 24px 0;gap:0}
+  .hero .text{padding-bottom:36px}
+  .phones{height:340px}
+  .grid{grid-template-columns:1fr;gap:28px}
+  section{padding-top:64px}
+  .cta{padding:32px 24px;margin-top:72px}
+}

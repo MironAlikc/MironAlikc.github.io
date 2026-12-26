@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B1F1E">
+  <title>Slotly: як ми створили застосунок для майстрів краси | MirPixel</title>
+  <meta name="description" content="Кейс MirPixel: Slotly, застосунок для запису клієнтів. Задача, рішення, технології та поточний стан.">
+  <link rel="canonical" href="https://mironalikc.github.io/slotly/">
+  <link rel="alternate" hreflang="uk" href="https://mironalikc.github.io/slotly/">
+  <link rel="alternate" hreflang="en" href="https://mironalikc.github.io/en/slotly/">
+  <link rel="alternate" hreflang="x-default" href="https://mironalikc.github.io/slotly/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="MirPixel">
+  <meta property="og:url" content="https://mironalikc.github.io/slotly/">
+  <meta property="og:title" content="Slotly: як ми створили застосунок для майстрів краси | MirPixel">
+  <meta property="og:description" content="Кейс MirPixel: Slotly, застосунок для запису клієнтів. Задача, рішення, технології та поточний стан.">
+  <meta property="og:image" content="https://mironalikc.github.io/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.png" sizes="32x32">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../legal/case.css">
+</head>
+<body style="--field:#CDE84A;--ink:#17190F">
+<header class="wrap top">
+  <a class="brand" href="../" aria-label="MirPixel. На головну"><img src="../favicon.svg" width="40" height="40" alt="">MirPixel</a>
+  <a href="../en/slotly/" hreflang="en" lang="en">EN</a>
+</header>
+<main class="wrap">
+  <div class="hero">
+    <div class="text">
+      <div class="app"><img src="../assets/assets/icons/slotly.png" width="56" height="56" alt=""><div>Slotly<span>Для майстрів краси. Закрите тестування</span></div></div>
+      <h1>Записи, клієнти й дохід майстра в одному телефоні</h1>
+      <p>Slotly — наш власний продукт. Ми придумали його, намалювали, запрограмували й готуємо до виходу в Google Play.</p>
+    </div>
+    <div class="phones">
+      <img src="../assets/assets/shots/slotly_1.jpg" width="560" height="1218" alt="Головний екран Slotly: дохід за день і список записів">
+      <img src="../assets/assets/shots/slotly_2.jpg" width="560" height="1218" alt="Календар Slotly: записи та вільні проміжки дня">
+    </div>
+  </div>
+
+  <section>
+    <h2>Задача</h2>
+    <p>Майстер веде запис між клієнтами, часто однією рукою. Йому потрібне одне місце замість зошита, чатів і калькулятора. Тому головні вимоги були такі: новий запис за кілька дотиків, робота без інтернету й жодних обов’язкових акаунтів.</p>
+  </section>
+  <section>
+    <h2>Що ми зробили</h2>
+    <div class="grid">
+      <div><h3>Запис за три дотики</h3><p>Клієнт, послуга, час. Застосунок сам пропонує вільні проміжки з урахуванням графіка, перерв і тривалості послуги.</p></div>
+      <div><h3>Календар дня й тижня</h3><p>На телефоні видно день, на планшеті весь тиждень. Вільний час теж у списку: торкнулися й записали.</p></div>
+      <div><h3>Нагадування й повідомлення</h3><p>Застосунок нагадує про записи, а готові шаблони допомагають швидко написати клієнту.</p></div>
+      <div><h3>Фінанси без таблиць</h3><p>Дохід, середній чек, популярні послуги, неявки та борги рахуються із записів.</p></div>
+      <div><h3>Віконця для Stories</h3><p>Вільний час перетворюється на картинку, яку можна одразу опублікувати.</p></div>
+      <div><h3>Команда</h3><p>У Pro можна додати майстрів і бачити записи та дохід кожного.</p></div>
+    </div>
+  </section>
+  <section>
+    <h2>Рішення, які ми захищали</h2>
+    <div class="grid">
+      <div><h3>Дані на пристрої</h3><p>Записи й клієнти зберігаються в телефоні. Застосунок відкривається одразу і працює без мережі.</p></div>
+      <div><h3>Безкоштовна резервна копія</h3><p>Її можна було зробити платною. Ми вирішили, що база клієнтів не має залежати від підписки.</p></div>
+      <div><h3>Щедра безкоштовна версія</h3><p>До 50 клієнтів без оплати. Pro знімає ліміти й додає команду.</p></div>
+    </div>
+  </section>
+  <section>
+    <h2>Як це побудовано</h2>
+    <p>Один код на Flutter для Android та iOS. Clean Architecture і Bloc, локальна база Drift, підписки через RevenueCat. Інтерфейс українською, англійською та російською. Розрахунок вільного часу, фінансів і нагадувань винесено в окрему логіку, яку перевіряють автотести.</p>
+  </section>
+  <section>
+    <h2>Де проєкт зараз</h2>
+    <p>Slotly проходить закрите тестування в Google Play. Збираємо відгуки майстрів і виправляємо знайдене. Після виходу додамо сюди посилання на магазин.</p>
+  </section>
+
+  <div class="cta">
+    <h2>Потрібен схожий застосунок?</h2>
+    <p style="margin-top:16px">Напишіть, що він має робити й для кого. Відповімо й запропонуємо, з чого почати.</p>
+    <a class="btn" href="mailto:mirpixel.studio@gmail.com?subject=%D0%A0%D0%BE%D0%B7%D1%80%D0%BE%D0%B1%D0%BA%D0%B0%20%D0%B7%D0%B0%D1%81%D1%82%D0%BE%D1%81%D1%83%D0%BD%D0%BA%D1%83&amp;body=%D0%92%D1%96%D1%82%D0%B0%D1%8E%21%20%D0%9F%D0%BE%D0%B4%D0%B8%D0%B2%D0%B8%D0%BB%D0%B8%D1%81%D1%8F%20%D0%BA%D0%B5%D0%B9%D1%81%20Slotly.%0A%0A%D0%A9%D0%BE%20%D0%BC%D0%B0%D1%94%20%D1%80%D0%BE%D0%B1%D0%B8%D1%82%D0%B8%20%D0%B7%D0%B0%D1%81%D1%82%D0%BE%D1%81%D1%83%D0%BD%D0%BE%D0%BA%3A%0A%D0%94%D0%BB%D1%8F%20%D0%BA%D0%BE%D0%B3%D0%BE%20%D0%B2%D1%96%D0%BD%3A%0A%D0%91%D0%B0%D0%B6%D0%B0%D0%BD%D0%B8%D0%B9%20%D1%82%D0%B5%D1%80%D0%BC%D1%96%D0%BD%3A%0A">Обговорити проєкт</a>
+  </div>
+</main>
+<footer class="wrap"><span>© 2026 MirPixel</span><a href="mailto:mirpixel.studio@gmail.com">mirpixel.studio@gmail.com</a><a href="privacy.html">Політика конфіденційності Slotly</a></footer>
+</body>
+</html>
